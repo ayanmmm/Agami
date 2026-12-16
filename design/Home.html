@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Agami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="435de88c47eb9559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00426D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D5A8A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A43B2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD7D69',
+        'on-secondary-container': '#71160B',
+        'tertiary': '#5B3700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B4C00',
+        'on-tertiary-container': '#FFC075',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#041C36',
+        'surface': '#F8F9FF',
+        'surface-dim': '#C6DBFD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FF',
+        'on-surface': '#041C36',
+        'surface-variant': '#DDE3EC',
+        'on-surface-variant': '#41474F',
+        'outline': '#727780',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#1C314C',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#99CBFF',
+        'note-sky': '#E3F1FD',
+        'note-peach': '#FDECE5',
+        'note-lavender': '#EEE9FE',
+        'note-mint': '#E4F5EC',
+        'note-sand': '#FDF3DE',
+        'quadrant-urgent-important': '#B91C1C',
+        'quadrant-urgent-unimportant': '#92400E',
+        'quadrant-not-urgent-important': '#166534',
+        'quadrant-not-urgent-unimportant': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .agami-mesh {
+      background-color: #F8F9FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(163, 213, 255, 0.82) 0px, transparent 52%),
+        radial-gradient(at 92% 35%, rgba(255, 198, 174, 0.72) 0px, transparent 48%),
+        radial-gradient(at 18% 82%, rgba(206, 192, 255, 0.72) 0px, transparent 55%),
+        radial-gradient(at 85% 92%, rgba(215, 232, 255, 0.62) 0px, transparent 50%);
+    }
+    .glass-card {
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      box-shadow:
+        0 14px 32px -6px rgba(4, 28, 54, 0.10),
+        0 4px 10px -2px rgba(4, 28, 54, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.04);
+    }
+    .glass-row {
+      box-shadow:
+        0 4px 12px -2px rgba(4, 28, 54, 0.06),
+        0 1px 2px rgba(4, 28, 54, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(4, 28, 54, 0.05);
+    }
+    .glass-row:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 2px 6px -1px rgba(4, 28, 54, 0.06),
+        inset 0 1px 2px rgba(4, 28, 54, 0.06);
+    }
+    .icon-3d {
+      box-shadow:
+        0 6px 12px -3px rgba(4, 28, 54, 0.12),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(4, 28, 54, 0.08);
+    }
+    .fab-3d {
+      background-image: linear-gradient(145deg, #BA4A3A 0%, #A43B2C 55%, #892D20 100%);
+      box-shadow:
+        0 14px 26px -4px rgba(164, 59, 44, 0.42),
+        0 4px 10px -2px rgba(164, 59, 44, 0.25),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 4px rgba(80, 14, 6, 0.35);
+    }
+    .dock-3d {
+      box-shadow:
+        0 18px 38px -8px rgba(4, 28, 54, 0.16),
+        0 6px 14px -4px rgba(4, 28, 54, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.05);
+    }
+    .orb-3d {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(163, 213, 255, 0.18) 100%);
+      box-shadow:
+        0 20px 40px -10px rgba(4, 28, 54, 0.10),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(0, 66, 109, 0.08);
+    }
+    .ring-well-3d {
+      background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(230,238,255,0.65));
+      box-shadow:
+        0 8px 18px -4px rgba(4, 28, 54, 0.10),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 5px rgba(4, 28, 54, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div class="agami-mesh min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col px-page-margin pt-4 pb-28 gap-gutter-md">
+
+    <!-- 3D Floating Atmospheric Glass Orbs -->
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-75"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute top-[44%] -left-12 w-32 h-32 rounded-full opacity-65"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute bottom-20 -right-8 w-28 h-28 rounded-full opacity-60"></div>
+
+    <!-- Top App Bar -->
+    <header class="relative z-10 flex items-center justify-between py-1">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full text-on-primary inline-flex items-center justify-center" style="background: linear-gradient(145deg, #276FA6 0%, #00426D 100%); box-shadow: 0 6px 14px -3px rgba(0, 66, 109, 0.40), inset 0 1.5px 1px rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(0, 20, 40, 0.35);">
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-tight">Agami</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../calendar/Calendar.html" aria-label="Calendar" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_today</span>
+        </a>
+        <a href="../settings/Settings.html" aria-label="Settings" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col gap-gutter-md">
+
+      <!-- Hero Greeting + Daily Pulse -->
+      <section data-component-id="card-elevated-greeting" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-lg bg-surface-bright/55 border border-surface-bright p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Tuesday, 15 December</p>
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">Good afternoon, Ayan</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3 priority tasks &amp; 2 routines left today</p>
+          </div>
+          <!-- 3D Sculpted Completion Ring -->
+          <div class="ring-well-3d relative w-16 h-16 shrink-0 rounded-full flex items-center justify-center border border-surface-bright" aria-label="Daily progress 40%">
+            <svg class="w-14 h-14 -rotate-90 drop-shadow-sm" viewBox="0 0 56 56" aria-hidden="true">
+              <defs>
+                <linearGradient id="agami-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3B82B6"></stop>
+                  <stop offset="100%" stop-color="#00426D"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="28" cy="28" r="21" fill="none" stroke="rgba(4, 28, 54, 0.08)" stroke-width="5"></circle>
+              <circle id="home-progress-ring" cx="28" cy="28" r="21" fill="none" stroke="url(#agami-ring-grad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="53 132"></circle>
+            </svg>
+            <span id="home-progress-text" data-design-text-token="label-md" class="absolute font-label text-label-md text-on-surface tabular-nums">2/5</span>
+          </div>
+        </div>
+
+        <!-- 3D Tactile Metric Strip -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <a href="../focus/Focus.html" class="glass-row rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex items-center gap-2 hover:bg-surface-bright transition-all duration-state-change">
+            <span class="icon-3d w-7 h-7 rounded-full flex items-center justify-center text-primary-container shrink-0" style="background: linear-gradient(145deg, #F0F8FF 0%, #D3EAFC 100%);">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">schedule</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Focus</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">45m</span>
+            </div>
+          </a>
+          <a href="../planner/Planner.html" class="glass-row rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex items-center gap-2 hover:bg-surface-bright transition-all duration-state-change">
+            <span class="icon-3d w-7 h-7 rounded-full flex items-center justify-center text-secondary shrink-0" style="background: linear-gradient(145deg, #FFF5F2 0%, #FADAD0 100%);">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Urgent</span>
+              <span id="home-urgent-count" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">2 left</span>
+            </div>
+          </a>
+          <a href="../budget/Budget.html" class="glass-row rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex items-center gap-2 hover:bg-surface-bright transition-all duration-state-change">
+            <span class="icon-3d w-7 h-7 rounded-full flex items-center justify-center text-quadrant-not-urgent-important shrink-0" style="background: linear-gradient(145deg, #F0FBF5 0%, #D2EFE0 100%);">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">currency_rupee</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Left</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹26.5k</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Today's Tasks (Interactive 3D Rows) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-lg bg-surface-bright/55 border border-surface-bright p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today&#39;s tasks</h2>
+            <span id="home-task-badge" data-design-text-token="label-sm" class="glass-row font-label text-label-sm rounded-full bg-surface-bright/90 border border-surface-bright px-2 py-0.5 text-on-surface-variant tabular-nums">3 open</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button id="home-done-all-btn" type="button" data-design-text-token="label-sm" class="glass-row font-label text-label-sm rounded-full bg-surface-bright/85 border border-surface-bright px-2.5 py-1 text-primary-container hover:bg-surface-bright transition-all duration-state-change">
+              Done all
+            </button>
+            <a href="../planner/Planner.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-container">Matrix</a>
+          </div>
+        </header>
+
+        <div id="home-task-list" class="flex flex-col gap-2">
+          <div class="glass-row rounded-md bg-surface-bright/85 border border-surface-bright px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-surface-bright transition-all duration-state-change">
+            <button type="button" class="home-task-item flex-1 text-left flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-lg text-quadrant-urgent-important shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="home-task-title font-title text-title-md text-on-surface truncate">Finalize Q4 budget</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">17:00 · Urgent &amp; Important</span>
+              </div>
+            </button>
+            <a href="../focus/Focus.html" class="glass-row shrink-0 inline-flex items-center gap-1 rounded-full bg-note-sky border border-surface-bright px-2.5 py-1 text-primary-container hover:bg-surface-bright transition-all duration-state-change" aria-label="Start 25m focus on Finalize Q4 budget">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">25m</span>
+            </a>
+          </div>
+
+          <button type="button" class="home-task-item glass-row w-full text-left rounded-md bg-surface-bright/85 border border-surface-bright px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-surface-bright transition-all duration-state-change">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-lg text-quadrant-urgent-important shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="home-task-title font-title text-title-md text-on-surface truncate">Confirm dentist slot</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">14:30 · Urgent &amp; Important</span>
+              </div>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-quadrant-urgent-important shrink-0 shadow-sm"></span>
+          </button>
+
+          <button type="button" class="home-task-item glass-row w-full text-left rounded-md bg-surface-bright/85 border border-surface-bright px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-surface-bright transition-all duration-state-change">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-lg text-quadrant-urgent-unimportant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="home-task-title font-title text-title-md text-on-surface truncate">Pick up locker parcel</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">19:00 · Errands</span>
+              </div>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-quadrant-urgent-unimportant shrink-0 shadow-sm"></span>
+          </button>
+        </div>
+
+        <!-- Inline 1-Tap Quick Add Task -->
+        <form id="home-quick-task-form" class="glass-row rounded-full bg-surface-bright/80 border border-surface-bright pl-3.5 pr-1.5 py-1 flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg text-primary-container shrink-0" aria-hidden="true">add_task</span>
+          <input id="home-quick-task-input" type="text" placeholder="Quick add task for today..." aria-label="Quick add task for today" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <button type="submit" class="glass-row shrink-0 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm hover:opacity-95 active:scale-95 transition-all duration-state-change">
+            Add
+          </button>
+        </form>
+      </section>
+
+      <!-- Routines (Habits & Medicine) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-lg bg-surface-bright/55 border border-surface-bright p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Routines</h2>
+            <span data-design-text-token="label-sm" class="glass-row font-label text-label-sm rounded-full bg-note-mint border border-surface-bright px-2 py-0.5 text-quadrant-not-urgent-important tabular-nums">12d streak</span>
+          </div>
+          <a href="../routines/Routines.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-container">All</a>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="home-routine-btn glass-row text-left rounded-md bg-note-mint/85 border border-surface-bright p-3 flex items-center justify-between gap-2 transition-all duration-state-change" data-done="true">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface line-through truncate">Hydration</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">08:00 · Habit</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-quadrant-not-urgent-important shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </button>
+
+          <button type="button" class="home-routine-btn glass-row text-left rounded-md bg-surface-bright/85 border border-surface-bright p-3 flex items-center justify-between gap-2 hover:bg-surface-bright transition-all duration-state-change" data-done="false">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Vitamin D3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">13:00 · Medicine</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bento Row: 3D Pastel Glass Tiles -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <a href="../occasions/Occasions.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card rounded-lg bg-surface-bright/55 border border-surface-bright p-gutter-md flex flex-col justify-between gap-gutter-sm transition-all duration-state-change" style="background-image: linear-gradient(145deg, rgba(253, 236, 229, 0.88) 0%, rgba(253, 236, 229, 0.48) 100%);">
+          <div class="flex items-center justify-between">
+            <span class="icon-3d w-9 h-9 rounded-full flex items-center justify-center text-secondary" style="background: linear-gradient(145deg, #FFFFFF 0%, #FADAD0 100%);">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">celebration</span>
+            </span>
+            <span data-design-text-token="label-sm" class="glass-row font-label text-label-sm rounded-full bg-surface-bright/90 px-2 py-0.5 text-secondary tabular-nums">In 3d</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Upcoming</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Mom&#39;s Birthday</span>
+          </div>
+        </a>
+
+        <a href="../budget/Budget.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card rounded-lg bg-surface-bright/55 border border-surface-bright p-gutter-md flex flex-col justify-between gap-gutter-sm transition-all duration-state-change" style="background-image: linear-gradient(145deg, rgba(238, 233, 254, 0.88) 0%, rgba(238, 233, 254, 0.48) 100%);">
+          <div class="flex items-center justify-between">
+            <span class="icon-3d w-9 h-9 rounded-full flex items-center justify-center text-primary-container" style="background: linear-gradient(145deg, #FFFFFF 0%, #DCD4FA 100%);">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">account_balance_wallet</span>
+            </span>
+            <span data-design-text-token="label-sm" class="glass-row font-label text-label-sm rounded-full bg-surface-bright/90 px-2 py-0.5 text-primary-container tabular-nums">44% used</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dec Budget</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹28.5k / ₹65k</span>
+          </div>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- 3D Floating Action Button -->
+    <a href="../quick-add/QuickAdd.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Quick add" class="fab-3d fixed bottom-24 right-4 z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+    </a>
+
+    <!-- 6-Item 3D Floating Pill Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="dock-3d fixed bottom-4 left-3 right-3 max-w-[406px] mx-auto z-30 rounded-full bg-surface-bright/80 backdrop-blur-xl border border-surface-bright p-1.5">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="../home/Home.html" aria-current="page" class="glass-row flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full bg-surface-bright text-primary-container">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../notes/Notes.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">sticky_note_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Note</span>
+          </a>
+        </li>
+        <li>
+          <a href="../planner/Planner.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Planner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../focus/Focus.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../budget/Budget.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">currency_rupee</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const taskList = document.getElementById('home-task-list');
+      const quickForm = document.getElementById('home-quick-task-form');
+      const quickInput = document.getElementById('home-quick-task-input');
+      const doneAllBtn = document.getElementById('home-done-all-btn');
+      const routineBtns = document.querySelectorAll('.home-routine-btn');
+      const ring = document.getElementById('home-progress-ring');
+      const ringText = document.getElementById('home-progress-text');
+      const taskBadge = document.getElementById('home-task-badge');
+
+      function syncSummary() {
+        const allTasks = document.querySelectorAll('.home-task-item');
+        const tasksDone = document.querySelectorAll('.home-task-item[data-done="true"]').length;
+        const routinesDone = document.querySelectorAll('.home-routine-btn[data-done="true"]').length;
+        const totalItems = allTasks.length + routineBtns.length;
+        const totalDone = tasksDone + routinesDone;
+        const openTasks = allTasks.length - tasksDone;
+
+        taskBadge.textContent = openTasks + ' open';
+        ringText.textContent = totalDone + '/' + totalItems;
+        const dash = totalItems ? Math.round((totalDone / totalItems) * 132) : 0;
+        ring.setAttribute('stroke-dasharray', dash + ' 132');
+      }
+
+      function bindTaskToggle(btn) {
+        btn.addEventListener('click', function () {
+          const isDone = btn.getAttribute('data-done') === 'true';
+          const next = !isDone;
+          btn.setAttribute('data-done', next ? 'true' : 'false');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const title = btn.querySelector('.home-task-title');
+          icon.textContent = next ? 'check_circle' : 'radio_button_unchecked';
+          icon.style.fontVariationSettings = next ? "'FILL' 1" : "'FILL' 0";
+          title.classList.toggle('line-through', next);
+          const row = btn.closest('.glass-row') || btn;
+          row.classList.toggle('opacity-60', next);
+          syncSummary();
+        });
+      }
+
+      document.querySelectorAll('.home-task-item').forEach(bindTaskToggle);
+
+      quickForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const text = quickInput.value.trim();
+        if (!text) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'home-task-item glass-row w-full text-left rounded-md bg-surface-bright/85 border border-surface-bright px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-surface-bright transition-all duration-state-change';
+        btn.innerHTML =
+          '<div class="flex items-center gap-2.5 min-w-0">' +
+          '<span class="material-symbols-outlined text-lg text-primary-container shrink-0" aria-hidden="true">radio_button_unchecked</span>' +
+          '<div class="flex flex-col min-w-0">' +
+          '<span data-design-text-token="title-md" class="home-task-title font-title text-title-md text-on-surface truncate"></span>' +
+          '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Today · Quick add</span>' +
+          '</div></div>' +
+          '<span class="w-2.5 h-2.5 rounded-full bg-primary-container shrink-0 shadow-sm"></span>';
+        btn.querySelector('.home-task-title').textContent = text;
+        bindTaskToggle(btn);
+        taskList.appendChild(btn);
+        quickInput.value = '';
+        syncSummary();
+      });
+
+      doneAllBtn.addEventListener('click', function () {
+        document.querySelectorAll('.home-task-item').forEach(function (btn) {
+          if (btn.getAttribute('data-done') !== 'true') {
+            btn.click();
+          }
+        });
+      });
+
+      routineBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isDone = btn.getAttribute('data-done') === 'true';
+          const next = !isDone;
+          btn.setAttribute('data-done', next ? 'true' : 'false');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const label = btn.querySelector('.font-label');
+          icon.textContent = next ? 'check_circle' : 'radio_button_unchecked';
+          icon.style.fontVariationSettings = next ? "'FILL' 1" : "'FILL' 0";
+          icon.classList.toggle('text-quadrant-not-urgent-important', next);
+          icon.classList.toggle('text-outline', !next);
+          label.classList.toggle('line-through', next);
+          btn.classList.toggle('bg-note-mint/85', next);
+          btn.classList.toggle('bg-surface-bright/85', !next);
+          syncSummary();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,330 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.liquidGlassEnabled is bool &&
+        data.alertsEnabled is bool &&
+        data.hapticsEnabled is bool &&
+        data.focusMinutesToday is int && data.focusMinutesToday >= 0 && data.focusMinutesToday <= 1440 &&
+        data.focusSessionsToday is int && data.focusSessionsToday >= 0 && data.focusSessionsToday <= 100 &&
+        data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000 &&
+        data.dockTabs is list && data.dockTabs.size() <= 4 &&
+        (data.dockTabs.size() == 0 || data.dockTabs[0] is string) &&
+        data.seeded is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTask(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.quadrant in ['Q1', 'Q2', 'Q3', 'Q4'] &&
+        data.dueDateLabel is string && data.dueDateLabel.size() <= 50 &&
+        data.timeLabel is string && data.timeLabel.size() <= 20 &&
+        data.status in ['TODO', 'IN_PROGRESS', 'DONE'] &&
+        data.completed is bool &&
+        data.remindMe is bool &&
+        data.repeatDaily is bool &&
+        data.noteText is string && data.noteText.size() <= 500 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidNote(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.body is string && data.body.size() <= 4000 &&
+        data.mode in ['NOTE', 'CHECKLIST', 'IDEA'] &&
+        data.color in ['SKY', 'PEACH', 'LAVENDER', 'MINT', 'SAND', 'NEUTRAL'] &&
+        data.tag is string && data.tag.size() <= 40 &&
+        data.dateLabel is string && data.dateLabel.size() <= 30 &&
+        data.pinned is bool &&
+        data.checklistItems is list && data.checklistItems.size() <= 30 &&
+        (data.checklistItems.size() == 0 || data.checklistItems[0] is map) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRoutine(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.timeLabel is string && data.timeLabel.size() <= 20 &&
+        data.kind in ['HABIT', 'MEDICINE'] &&
+        data.doneToday is bool &&
+        data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOccasion(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.category in ['BIRTHDAY', 'ANNIVERSARY', 'HOLIDAY'] &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+        data.daysAway is int && data.daysAway >= 0 && data.daysAway <= 3660 &&
+        data.reminderNote is string && data.reminderNote.size() <= 200 &&
+        data.prepItems is list && data.prepItems.size() <= 15 &&
+        (data.prepItems.size() == 0 || data.prepItems[0] is map) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidBudget(data) {
+      return data.monthLabel is string && data.monthLabel.size() >= 1 && data.monthLabel.size() <= 40 &&
+        data.monthOrder is int && data.monthOrder >= 200001 && data.monthOrder <= 210012 &&
+        data.takeHome is int && data.takeHome >= 0 && data.takeHome <= 100000000 &&
+        data.spent is int && data.spent >= 0 && data.spent <= 100000000 &&
+        data.saved is int && data.saved >= 0 && data.saved <= 100000000 &&
+        data.categories is list && data.categories.size() <= 20 &&
+        (data.categories.size() == 0 || data.categories[0] is map) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidGrocery(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 40 &&
+        data.price is int && data.price >= 0 && data.price <= 1000000 &&
+        data.store is string && data.store.size() <= 80 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll([
+          'userId', 'displayName', 'liquidGlassEnabled', 'alertsEnabled',
+          'hapticsEnabled', 'focusMinutesToday', 'focusSessionsToday',
+          'streakDays', 'dockTabs', 'seeded', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'liquidGlassEnabled', 'alertsEnabled',
+          'hapticsEnabled', 'focusMinutesToday', 'focusSessionsToday',
+          'streakDays', 'dockTabs', 'seeded', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'liquidGlassEnabled', 'alertsEnabled', 'hapticsEnabled', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'focusMinutesToday', 'focusSessionsToday', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'dockTabs', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'seeded', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'streakDays', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidId(taskId) &&
+          incoming().keys().hasAll([
+            'title', 'quadrant', 'dueDateLabel', 'timeLabel', 'status',
+            'completed', 'remindMe', 'repeatDaily', 'noteText', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'title', 'quadrant', 'dueDateLabel', 'timeLabel', 'status',
+            'completed', 'remindMe', 'repeatDaily', 'noteText', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidTask(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(taskId) &&
+          isValidTask(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'status', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'quadrant', 'dueDateLabel', 'timeLabel', 'status',
+              'completed', 'remindMe', 'repeatDaily', 'noteText', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+
+      match /notes/{noteId} {
+        allow get: if isOwner(userId) && isValidId(noteId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidId(noteId) &&
+          incoming().keys().hasAll([
+            'title', 'body', 'mode', 'color', 'tag', 'dateLabel',
+            'pinned', 'checklistItems', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'title', 'body', 'mode', 'color', 'tag', 'dateLabel',
+            'pinned', 'checklistItems', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidNote(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(noteId) &&
+          isValidNote(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['checklistItems', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'body', 'mode', 'color', 'tag', 'dateLabel',
+              'pinned', 'checklistItems', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(noteId);
+      }
+
+      match /routines/{routineId} {
+        allow get: if isOwner(userId) && isValidId(routineId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidId(routineId) &&
+          incoming().keys().hasAll([
+            'title', 'timeLabel', 'kind', 'doneToday', 'streakDays', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'title', 'timeLabel', 'kind', 'doneToday', 'streakDays', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidRoutine(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(routineId) &&
+          isValidRoutine(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['doneToday', 'streakDays', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'timeLabel', 'kind', 'doneToday', 'streakDays', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(routineId);
+      }
+
+      match /occasions/{occasionId} {
+        allow get: if isOwner(userId) && isValidId(occasionId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidId(occasionId) &&
+          incoming().keys().hasAll([
+            'title', 'category', 'dateLabel', 'daysAway', 'reminderNote',
+            'prepItems', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'title', 'category', 'dateLabel', 'daysAway', 'reminderNote',
+            'prepItems', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidOccasion(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(occasionId) &&
+          isValidOccasion(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['prepItems', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'category', 'dateLabel', 'daysAway', 'reminderNote', 'prepItems', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(occasionId);
+      }
+
+      match /budgets/{monthKey} {
+        allow get: if isOwner(userId) && isValidId(monthKey);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidId(monthKey) &&
+          incoming().keys().hasAll([
+            'monthLabel', 'monthOrder', 'takeHome', 'spent', 'saved',
+            'categories', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'monthLabel', 'monthOrder', 'takeHome', 'spent', 'saved',
+            'categories', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidBudget(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(monthKey) &&
+          isValidBudget(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['spent', 'categories', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['spent', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'monthLabel', 'monthOrder', 'takeHome', 'spent', 'saved', 'categories', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(monthKey);
+      }
+
+      match /groceries/{groceryId} {
+        allow get: if isOwner(userId) && isValidId(groceryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidId(groceryId) &&
+          incoming().keys().hasAll([
+            'name', 'unit', 'price', 'store', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'name', 'unit', 'price', 'store', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidGrocery(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(groceryId) &&
+          isValidGrocery(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'unit', 'price', 'store', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(groceryId);
+      }
+    }
+  }
+}

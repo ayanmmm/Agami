@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace profile, preferences, focus summary, and dock customization.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "liquidGlassEnabled": { "type": "boolean", "description": "Whether liquid glass effect is enabled" },
+        "alertsEnabled": { "type": "boolean", "description": "Whether focus and routine alerts are enabled" },
+        "hapticsEnabled": { "type": "boolean", "description": "Whether haptic feedback is enabled" },
+        "focusMinutesToday": { "type": "integer", "description": "Total focus minutes completed today" },
+        "focusSessionsToday": { "type": "integer", "description": "Total focus sessions completed today" },
+        "streakDays": { "type": "integer", "description": "Current daily routine streak in days" },
+        "dockTabs": { "type": "array", "description": "Ordered list of up to 4 customizable bottom dock tabs" },
+        "seeded": { "type": "boolean", "description": "Whether default starter data has been initialized" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "liquidGlassEnabled",
+        "alertsEnabled",
+        "hapticsEnabled",
+        "focusMinutesToday",
+        "focusSessionsToday",
+        "streakDays",
+        "dockTabs",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Eisenhower matrix task item with quadrant, due date, and completion state.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Task title" },
+        "quadrant": { "type": "string", "enum": ["Q1", "Q2", "Q3", "Q4"], "description": "Eisenhower quadrant" },
+        "dueDateLabel": { "type": "string", "description": "Due date label such as Today or Thu" },
+        "timeLabel": { "type": "string", "description": "Optional scheduled time such as 17:00" },
+        "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "DONE"], "description": "Kanban status" },
+        "completed": { "type": "boolean", "description": "Whether the task is completed" },
+        "remindMe": { "type": "boolean", "description": "Reminder toggle" },
+        "repeatDaily": { "type": "boolean", "description": "Daily repeat toggle" },
+        "noteText": { "type": "string", "description": "Optional task note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "title",
+        "quadrant",
+        "dueDateLabel",
+        "timeLabel",
+        "status",
+        "completed",
+        "remindMe",
+        "repeatDaily",
+        "noteText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "Pastel glass note or checklist card.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Note title" },
+        "body": { "type": "string", "description": "Note body text" },
+        "mode": { "type": "string", "enum": ["NOTE", "CHECKLIST", "IDEA"], "description": "Note mode" },
+        "color": { "type": "string", "enum": ["SKY", "PEACH", "LAVENDER", "MINT", "SAND", "NEUTRAL"], "description": "Card pastel tint" },
+        "tag": { "type": "string", "description": "Short category tag" },
+        "dateLabel": { "type": "string", "description": "Display date label" },
+        "pinned": { "type": "boolean", "description": "Whether the note is pinned" },
+        "checklistItems": { "type": "array", "description": "Checklist entries with text and done fields" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "title",
+        "body",
+        "mode",
+        "color",
+        "tag",
+        "dateLabel",
+        "pinned",
+        "checklistItems",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoutineItem": {
+      "title": "RoutineItem",
+      "description": "Daily habit or medicine routine item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Routine name" },
+        "timeLabel": { "type": "string", "description": "Scheduled time" },
+        "kind": { "type": "string", "enum": ["HABIT", "MEDICINE"], "description": "Routine type" },
+        "doneToday": { "type": "boolean", "description": "Whether completed today" },
+        "streakDays": { "type": "integer", "description": "Streak count in days" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "title",
+        "timeLabel",
+        "kind",
+        "doneToday",
+        "streakDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OccasionItem": {
+      "title": "OccasionItem",
+      "description": "Special occasion with countdown and prep checklist pills.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Occasion title" },
+        "category": { "type": "string", "enum": ["BIRTHDAY", "ANNIVERSARY", "HOLIDAY"], "description": "Occasion category" },
+        "dateLabel": { "type": "string", "description": "Display date" },
+        "daysAway": { "type": "integer", "description": "Days remaining" },
+        "reminderNote": { "type": "string", "description": "Reminder subtitle" },
+        "prepItems": { "type": "array", "description": "Preparation checklist pills" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "title",
+        "category",
+        "dateLabel",
+        "daysAway",
+        "reminderNote",
+        "prepItems",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Monthly budget allocation, totals, and spending categories.",
+      "type": "object",
+      "properties": {
+        "monthLabel": { "type": "string", "description": "Display month name and year" },
+        "monthOrder": { "type": "integer", "description": "Sortable YYYYMM integer" },
+        "takeHome": { "type": "integer", "description": "Monthly take-home income in INR" },
+        "spent": { "type": "integer", "description": "Total spent in INR" },
+        "saved": { "type": "integer", "description": "Total saved in INR" },
+        "categories": { "type": "array", "description": "Budget category breakdown entries" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "monthLabel",
+        "monthOrder",
+        "takeHome",
+        "spent",
+        "saved",
+        "categories",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroceryItem": {
+      "title": "GroceryItem",
+      "description": "Tracked grocery item price log.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Item name" },
+        "unit": { "type": "string", "description": "Unit size" },
+        "price": { "type": "integer", "description": "Price in INR" },
+        "store": { "type": "string", "description": "Store or market name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "name",
+        "unit",
+        "price",
+        "store",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace profile and preferences."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User Eisenhower matrix and daily tasks."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "User notes, ideas, and checklists."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/RoutineItem" },
+      "description": "User daily habits and medicine reminders."
+    },
+    "/users/{userId}/occasions/{occasionId}": {
+      "schema": { "$ref": "#/entities/OccasionItem" },
+      "description": "User upcoming birthdays, anniversaries, and holidays."
+    },
+    "/users/{userId}/budgets/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "User monthly budget plans and spending categories."
+    },
+    "/users/{userId}/groceries/{groceryId}": {
+      "schema": { "$ref": "#/entities/GroceryItem" },
+      "description": "User grocery price log."
+    }
+  }
+}

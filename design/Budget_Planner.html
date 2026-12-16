@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Planner — Agami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="435de88c47eb9559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00426D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D5A8A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A43B2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD7D69',
+        'on-secondary-container': '#71160B',
+        'tertiary': '#5B3700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B4C00',
+        'on-tertiary-container': '#FFC075',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#041C36',
+        'surface': '#F8F9FF',
+        'surface-dim': '#C6DBFD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FF',
+        'on-surface': '#041C36',
+        'surface-variant': '#DDE3EC',
+        'on-surface-variant': '#41474F',
+        'outline': '#727780',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#1C314C',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#99CBFF',
+        'note-sky': '#E3F1FD',
+        'note-peach': '#FDECE5',
+        'note-lavender': '#EEE9FE',
+        'note-mint': '#E4F5EC',
+        'note-sand': '#FDF3DE',
+        'quadrant-urgent-important': '#B91C1C',
+        'quadrant-urgent-unimportant': '#92400E',
+        'quadrant-not-urgent-important': '#166534',
+        'quadrant-not-urgent-unimportant': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .agami-mesh {
+      background-color: #F8F9FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(163, 213, 255, 0.82) 0px, transparent 52%),
+        radial-gradient(at 92% 35%, rgba(255, 198, 174, 0.72) 0px, transparent 48%),
+        radial-gradient(at 18% 82%, rgba(206, 192, 255, 0.72) 0px, transparent 55%),
+        radial-gradient(at 85% 92%, rgba(215, 232, 255, 0.62) 0px, transparent 50%);
+    }
+    .glass-card {
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      box-shadow:
+        0 14px 32px -6px rgba(4, 28, 54, 0.10),
+        0 4px 10px -2px rgba(4, 28, 54, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.04);
+    }
+    .glass-row {
+      box-shadow:
+        0 4px 12px -2px rgba(4, 28, 54, 0.06),
+        0 1px 2px rgba(4, 28, 54, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(4, 28, 54, 0.05);
+    }
+    .icon-3d {
+      box-shadow:
+        0 6px 12px -3px rgba(4, 28, 54, 0.12),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(4, 28, 54, 0.08);
+    }
+    .fab-3d {
+      background-image: linear-gradient(145deg, #BA4A3A 0%, #A43B2C 55%, #892D20 100%);
+      box-shadow:
+        0 10px 20px -4px rgba(164, 59, 44, 0.38),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 3px rgba(80, 14, 6, 0.32);
+    }
+    .dock-3d {
+      box-shadow:
+        0 18px 38px -8px rgba(4, 28, 54, 0.16),
+        0 6px 14px -4px rgba(4, 28, 54, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.05);
+    }
+    .orb-3d {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(163, 213, 255, 0.18) 100%);
+      box-shadow:
+        0 20px 40px -10px rgba(4, 28, 54, 0.10),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(0, 66, 109, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div class="agami-mesh min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col px-page-margin pt-4 pb-28 gap-gutter-md">
+
+    <!-- 3D Floating Atmospheric Glass Orbs -->
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-75"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute top-[45%] -left-12 w-32 h-32 rounded-full opacity-65"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute bottom-20 -right-8 w-28 h-28 rounded-full opacity-60"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-10 flex items-center justify-between py-1">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Budget</h1>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Monthly plan &amp; spending</p>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../grocery-prices/GroceryPrices.html" class="glass-row rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright px-3 py-1.5 text-on-surface hover:bg-surface-bright transition-all duration-state-change inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-base text-tertiary" aria-hidden="true">shopping_basket</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Groceries</span>
+        </a>
+        <a href="../edit-budget/EditBudget.html" aria-label="Edit budget" class="fab-3d inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-on-secondary hover:scale-105 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">add</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Month Selector -->
+    <div class="relative z-10 glass-card flex items-center justify-between rounded-full bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-1">
+      <button id="prev-month-btn" type="button" aria-label="Previous month" class="glass-row w-8 h-8 rounded-full bg-surface-bright/85 flex items-center justify-center text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
+      </button>
+      <span id="budget-month-label" data-design-text-token="title-md" class="font-title text-title-md text-primary-container tabular-nums">December 2026</span>
+      <button id="next-month-btn" type="button" aria-label="Next month" class="glass-row w-8 h-8 rounded-full bg-surface-bright/85 flex items-center justify-center text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col gap-gutter-md">
+
+      <!-- Summary Glass Card with Segmented Bar -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-lg bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Left this month</p>
+            <p id="budget-left-val" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">₹26,500</p>
+          </div>
+          <span id="budget-pct-badge" data-design-text-token="label-md" class="glass-row font-label text-label-md rounded-full bg-note-mint border border-surface-bright px-2.5 py-1 text-quadrant-not-urgent-important tabular-nums">41% left</span>
+        </div>
+
+        <!-- Segmented Allocation Bar -->
+        <div class="flex flex-col gap-1.5">
+          <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden flex shadow-inner">
+            <div class="h-full bg-primary-container" style="width: 44%;"></div>
+            <div class="h-full bg-quadrant-not-urgent-important" style="width: 15%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-label-sm font-label text-on-surface-variant">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container"></span>Spent 44%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-quadrant-not-urgent-important"></span>Saved 15%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>Remaining</span>
+          </div>
+        </div>
+
+        <!-- 3-Column Metrics -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-1">
+          <a href="../edit-budget/EditBudget.html" class="glass-row rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex flex-col gap-0.5 hover:bg-surface-bright transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Take-home</span>
+            <span id="budget-income-val" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹65,000</span>
+          </a>
+          <div class="glass-row rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Spent</span>
+            <span id="budget-spent-val" data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">₹28,500</span>
+          </div>
+          <div class="glass-row rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Saved</span>
+            <span id="budget-saved-val" data-design-text-token="title-md" class="font-title text-title-md text-quadrant-not-urgent-important tabular-nums">₹10,000</span>
+          </div>
+        </div>
+
+        <!-- 1-Tap Quick Expense Bar -->
+        <div class="pt-1 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">Quick log</span>
+          <div class="flex items-center gap-1.5 flex-wrap justify-end">
+            <button type="button" data-quick-spend="100" class="quick-spend-btn glass-row rounded-full bg-surface-bright/85 border border-surface-bright px-2.5 py-1 font-label text-label-sm text-on-surface tabular-nums hover:bg-surface-bright active:scale-95 transition-all">+₹100</button>
+            <button type="button" data-quick-spend="250" class="quick-spend-btn glass-row rounded-full bg-surface-bright/85 border border-surface-bright px-2.5 py-1 font-label text-label-sm text-on-surface tabular-nums hover:bg-surface-bright active:scale-95 transition-all">+₹250</button>
+            <button type="button" data-quick-spend="500" class="quick-spend-btn glass-row rounded-full bg-surface-bright/85 border border-surface-bright px-2.5 py-1 font-label text-label-sm text-secondary tabular-nums hover:bg-surface-bright active:scale-95 transition-all">+₹500</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Header -->
+      <div class="flex items-center justify-between px-1">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Categories</h2>
+        <a href="../edit-budget/EditBudget.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-container">Edit plan</a>
+      </div>
+
+      <!-- Spending Categories with Progress Bars -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-lg bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../edit-budget/EditBudget.html" class="flex flex-col gap-2 hover:opacity-85 transition-opacity duration-state-change">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-3d w-8 h-8 rounded-full flex items-center justify-center text-primary-container shrink-0" style="background: linear-gradient(145deg, #F0F8FF 0%, #D3EAFC 100%);">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">home</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Rent / Home EMI</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Paid on 5th</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹18,000</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">of ₹18,000</p>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-primary-container" style="width: 100%;"></div>
+          </div>
+        </a>
+
+        <a href="../edit-budget/EditBudget.html" class="flex flex-col gap-2 hover:opacity-85 transition-opacity duration-state-change">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-3d w-8 h-8 rounded-full flex items-center justify-center text-quadrant-not-urgent-important shrink-0" style="background: linear-gradient(145deg, #F0FBF5 0%, #D2EFE0 100%);">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_basket</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Groceries</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">₹2,800 left</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹5,200</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">of ₹8,000</p>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-quadrant-not-urgent-important" style="width: 65%;"></div>
+          </div>
+        </a>
+
+        <a href="../edit-budget/EditBudget.html" class="flex flex-col gap-2 hover:opacity-85 transition-opacity duration-state-change">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-3d w-8 h-8 rounded-full flex items-center justify-center text-secondary shrink-0" style="background: linear-gradient(145deg, #FFF5F2 0%, #FADAD0 100%);">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">directions_car</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Transport</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary tabular-nums">₹500 over plan</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">₹3,500</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">of ₹3,000</p>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-secondary" style="width: 100%;"></div>
+          </div>
+        </a>
+
+        <a href="../edit-budget/EditBudget.html" class="flex flex-col gap-2 hover:opacity-85 transition-opacity duration-state-change">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-3d w-8 h-8 rounded-full flex items-center justify-center text-primary-container shrink-0" style="background: linear-gradient(145deg, #FFFFFF 0%, #DCD4FA 100%);">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">bolt</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Utilities &amp; phone</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">₹1,200 left</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹1,800</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">of ₹3,000</p>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-primary-container" style="width: 60%;"></div>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- 6-Item 3D Floating Pill Bottom Navigation (Budget active) -->
+    <nav aria-label="Primary navigation" class="dock-3d fixed bottom-4 left-3 right-3 max-w-[406px] mx-auto z-30 rounded-full bg-surface-bright/80 backdrop-blur-xl border border-surface-bright p-1.5">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../notes/Notes.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">sticky_note_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Note</span>
+          </a>
+        </li>
+        <li>
+          <a href="../planner/Planner.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Planner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../focus/Focus.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../budget/Budget.html" aria-current="page" class="glass-row flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full bg-surface-bright text-primary-container">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">currency_rupee</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const months = [
+        { label: 'November 2026', income: 65000, spent: 42600, saved: 10000 },
+        { label: 'December 2026', income: 65000, spent: 28500, saved: 10000 },
+        { label: 'January 2027', income: 65000, spent: 0, saved: 10000 }
+      ];
+      let idx = 1;
+      const labelEl = document.getElementById('budget-month-label');
+      const leftEl = document.getElementById('budget-left-val');
+      const pctEl = document.getElementById('budget-pct-badge');
+      const incomeEl = document.getElementById('budget-income-val');
+      const spentEl = document.getElementById('budget-spent-val');
+      const savedEl = document.getElementById('budget-saved-val');
+
+      function fmt(n) {
+        return '₹' + Math.max(0, n).toLocaleString('en-IN');
+      }
+
+      function renderMonth() {
+        const m = months[idx];
+        const left = Math.max(0, m.income - m.spent - m.saved);
+        const pct = Math.max(0, Math.round((left / m.income) * 100));
+        labelEl.textContent = m.label;
+        leftEl.textContent = fmt(left);
+        pctEl.textContent = pct + '% left';
+        incomeEl.textContent = fmt(m.income);
+        spentEl.textContent = fmt(m.spent);
+        savedEl.textContent = fmt(m.saved);
+      }
+
+      document.querySelectorAll('.quick-spend-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const amt = Number(btn.getAttribute('data-quick-spend') || 0);
+          months[idx].spent += amt;
+          renderMonth();
+        });
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', function () {
+        idx = Math.max(0, idx - 1);
+        renderMonth();
+      });
+      document.getElementById('next-month-btn').addEventListener('click', function () {
+        idx = Math.min(months.length - 1, idx + 1);
+        renderMonth();
+      });
+    })();
+  </script>
+
+
+</body></html>

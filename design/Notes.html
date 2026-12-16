@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Agami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="435de88c47eb9559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00426D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D5A8A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A43B2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD7D69',
+        'on-secondary-container': '#71160B',
+        'tertiary': '#5B3700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B4C00',
+        'on-tertiary-container': '#FFC075',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#041C36',
+        'surface': '#F8F9FF',
+        'surface-dim': '#C6DBFD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FF',
+        'on-surface': '#041C36',
+        'surface-variant': '#DDE3EC',
+        'on-surface-variant': '#41474F',
+        'outline': '#727780',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#1C314C',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#99CBFF',
+        'note-sky': '#E3F1FD',
+        'note-peach': '#FDECE5',
+        'note-lavender': '#EEE9FE',
+        'note-mint': '#E4F5EC',
+        'note-sand': '#FDF3DE',
+        'quadrant-urgent-important': '#B91C1C',
+        'quadrant-urgent-unimportant': '#92400E',
+        'quadrant-not-urgent-important': '#166534',
+        'quadrant-not-urgent-unimportant': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .agami-mesh {
+      background-color: #F8F9FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(163, 213, 255, 0.82) 0px, transparent 52%),
+        radial-gradient(at 92% 35%, rgba(255, 198, 174, 0.72) 0px, transparent 48%),
+        radial-gradient(at 18% 82%, rgba(206, 192, 255, 0.72) 0px, transparent 55%),
+        radial-gradient(at 85% 92%, rgba(215, 232, 255, 0.62) 0px, transparent 50%);
+    }
+    .glass-card {
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      box-shadow:
+        0 14px 32px -6px rgba(4, 28, 54, 0.10),
+        0 4px 10px -2px rgba(4, 28, 54, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.04);
+    }
+    .glass-row {
+      box-shadow:
+        0 4px 12px -2px rgba(4, 28, 54, 0.06),
+        0 1px 2px rgba(4, 28, 54, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(4, 28, 54, 0.05);
+    }
+    .fab-3d {
+      background-image: linear-gradient(145deg, #BA4A3A 0%, #A43B2C 55%, #892D20 100%);
+      box-shadow:
+        0 14px 26px -4px rgba(164, 59, 44, 0.42),
+        0 4px 10px -2px rgba(164, 59, 44, 0.25),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 4px rgba(80, 14, 6, 0.35);
+    }
+    .dock-3d {
+      box-shadow:
+        0 18px 38px -8px rgba(4, 28, 54, 0.16),
+        0 6px 14px -4px rgba(4, 28, 54, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.05);
+    }
+    .orb-3d {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(163, 213, 255, 0.18) 100%);
+      box-shadow:
+        0 20px 40px -10px rgba(4, 28, 54, 0.10),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(0, 66, 109, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div class="agami-mesh min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col px-page-margin pt-4 pb-28 gap-gutter-md">
+
+    <!-- 3D Floating Atmospheric Glass Orbs -->
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-75"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute top-[46%] -left-12 w-32 h-32 rounded-full opacity-65"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute bottom-20 -right-8 w-28 h-28 rounded-full opacity-60"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-10 flex items-center justify-between py-1">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Notes</h1>
+        <p id="notes-count-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">6 notes · 2 pinned</p>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="toggle-layout-btn" type="button" aria-label="Switch to list view" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span id="layout-icon" class="material-symbols-outlined text-xl" aria-hidden="true">view_agenda</span>
+        </button>
+        <a href="../add-note/AddNote.html" aria-label="Full note editor" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">edit_note</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Frosted Search & Quick Capture Bar -->
+    <div class="relative z-10 glass-card rounded-full bg-surface-bright/70 backdrop-blur-xl border border-surface-bright px-gutter-lg py-2 flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-xl text-on-surface-variant" aria-hidden="true">search</span>
+      <input id="note-search" type="search" placeholder="Search notes, checklists, tags..." aria-label="Search your notes" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="quick-checklist-btn" type="button" aria-label="New checklist" class="glass-row inline-flex items-center justify-center w-8 h-8 rounded-full text-primary-container bg-surface-bright/85 border border-surface-bright hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">check_box</span>
+        </button>
+        <button id="quick-voice-btn" type="button" aria-label="New voice note" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-bright/80 hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">mic</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="relative z-10 flex items-center gap-gutter-sm overflow-x-auto pb-0.5" role="group" aria-label="Filter notes">
+      <button data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip glass-row shrink-0 inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-gutter-md py-1.5 transition-colors duration-state-change">
+        <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+      </button>
+      <button data-filter="pinned" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip glass-row shrink-0 inline-flex items-center gap-1 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright px-gutter-md py-1.5 text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">push_pin</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Pinned</span>
+      </button>
+      <button data-filter="checklists" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip glass-row shrink-0 inline-flex items-center rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright px-gutter-md py-1.5 text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Checklists</span>
+      </button>
+      <button data-filter="ideas" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip glass-row shrink-0 inline-flex items-center rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright px-gutter-md py-1.5 text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Ideas</span>
+      </button>
+    </div>
+
+    <!-- Main Notes Masonry / Grid -->
+    <main class="relative z-10 flex flex-col gap-gutter-lg">
+
+      <!-- Pinned Section -->
+      <section id="pinned-section" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Pinned</h2>
+        </div>
+        <div class="notes-grid grid grid-cols-2 gap-gutter-md items-start">
+
+          <!-- Pinned Note 1: Checklist (Sky Glass) -->
+          <article data-note data-pinned="true" data-category="checklists" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-lg bg-note-sky/90 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weekend Trip</h3>
+              <span class="material-symbols-outlined text-base text-primary-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">push_pin</span>
+            </header>
+            <ul class="flex flex-col gap-1.5">
+              <li class="flex items-center gap-gutter-xs">
+                <input type="checkbox" checked class="note-check rounded-sm border-outline text-primary-container focus:ring-primary-container w-4 h-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Passport &amp; ID</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <input type="checkbox" checked class="note-check rounded-sm border-outline text-primary-container focus:ring-primary-container w-4 h-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Phone charger</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <input type="checkbox" class="note-check rounded-sm border-outline text-primary-container focus:ring-primary-container w-4 h-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Rain jacket</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <input type="checkbox" class="note-check rounded-sm border-outline text-primary-container focus:ring-primary-container w-4 h-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sunglasses</span>
+              </li>
+            </ul>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-surface-bright/80 border border-surface-bright px-2 py-0.5 text-on-surface">Travel</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2/4</span>
+            </footer>
+          </article>
+
+          <!-- Pinned Note 2: Reading List (Peach Glass) -->
+          <article data-note data-pinned="true" data-category="ideas" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-lg bg-note-peach/90 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Reading List</h3>
+              <span class="material-symbols-outlined text-base text-primary-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">push_pin</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                The Design of Everyday Things, Four Thousand Weeks, Deep Work.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-surface-bright/80 border border-surface-bright px-2 py-0.5 text-on-surface">Ideas</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Today</span>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Others Section -->
+      <section id="others-section" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Others</h2>
+        </div>
+        <div class="notes-grid grid grid-cols-2 gap-gutter-md items-start">
+
+          <!-- Other Note 1: Design Thought (Lavender Glass) -->
+          <article data-note data-pinned="false" data-category="ideas" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-lg bg-note-lavender/90 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+            <header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Studio Notes</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Frosted glass cards over pastel gradients keep focus calm and airy.
+            </p>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-surface-bright/80 border border-surface-bright px-2 py-0.5 text-on-surface">Work</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">12 Dec</span>
+            </footer>
+          </article>
+
+          <!-- Other Note 2: Recipe (Mint Glass) -->
+          <article data-note data-pinned="false" data-category="ideas" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-lg bg-note-mint/90 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+            <header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Masala Chai</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Crushed cardamom, fresh ginger, Assam tea leaves, oat milk.
+            </p>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-surface-bright/80 border border-surface-bright px-2 py-0.5 text-on-surface">Recipe</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">10 Dec</span>
+            </footer>
+          </article>
+
+          <!-- Other Note 3: Gift Checklist (Sand Glass) -->
+          <article data-note data-pinned="false" data-category="checklists" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-lg bg-note-sand/90 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+            <header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Gift Ideas</h3>
+            </header>
+            <ul class="flex flex-col gap-1.5">
+              <li class="flex items-center gap-gutter-xs">
+                <input type="checkbox" class="note-check rounded-sm border-outline text-primary-container focus:ring-primary-container w-4 h-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pour-over kettle</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <input type="checkbox" checked class="note-check rounded-sm border-outline text-primary-container focus:ring-primary-container w-4 h-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Linen journal</span>
+              </li>
+            </ul>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-surface-bright/80 border border-surface-bright px-2 py-0.5 text-on-surface">Gifts</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">1/2</span>
+            </footer>
+          </article>
+
+          <!-- Other Note 4: Reminder (Neutral Glass) -->
+          <article data-note data-pinned="false" data-category="all" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-lg bg-surface-bright/70 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+            <header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dentist Call</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Confirm cleaning slot for next week.
+            </p>
+            <footer class="flex flex-wrap items-center gap-gutter-xs pt-1">
+              <span class="inline-flex items-center gap-1 rounded-full bg-surface-bright/85 border border-surface-bright px-2 py-0.5 text-on-surface">
+                <span class="material-symbols-outlined text-sm text-primary-container" aria-hidden="true">alarm</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Mon, 09:30</span>
+              </span>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- New Note Modal Sheet -->
+    <div id="new-note-modal" hidden class="fixed inset-0 z-40 bg-on-surface/25 backdrop-blur-sm flex items-end justify-center p-4">
+      <div class="w-full max-w-[398px] rounded-lg bg-surface-bright/95 backdrop-blur-xl border border-surface-bright p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">New note</h2>
+          <button id="close-modal-btn" type="button" aria-label="Close" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <input id="new-note-title" type="text" placeholder="Title" class="w-full rounded-md bg-surface-bright/70 border border-outline-variant px-gutter-md py-2 text-title-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-container focus:ring-0">
+        <textarea id="new-note-body" rows="3" placeholder="Take a note..." class="w-full rounded-md bg-surface-bright/70 border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-container focus:ring-0"></textarea>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2" role="group" aria-label="Note color">
+            <button type="button" data-color="bg-note-sky/90" aria-label="Sky" class="note-color-dot w-6 h-6 rounded-full bg-note-sky border-2 border-primary-container"></button>
+            <button type="button" data-color="bg-note-peach/90" aria-label="Peach" class="note-color-dot w-6 h-6 rounded-full bg-note-peach border border-outline-variant"></button>
+            <button type="button" data-color="bg-note-lavender/90" aria-label="Lavender" class="note-color-dot w-6 h-6 rounded-full bg-note-lavender border border-outline-variant"></button>
+            <button type="button" data-color="bg-note-mint/90" aria-label="Mint" class="note-color-dot w-6 h-6 rounded-full bg-note-mint border border-outline-variant"></button>
+            <button type="button" data-color="bg-note-sand/90" aria-label="Sand" class="note-color-dot w-6 h-6 rounded-full bg-note-sand border border-outline-variant"></button>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="cancel-note-btn" type="button" class="rounded-full bg-surface-bright border border-outline-variant px-gutter-md py-2 text-label-lg text-on-surface">Cancel</button>
+            <button id="save-note-btn" type="button" class="rounded-full bg-secondary text-on-secondary px-gutter-lg py-2 text-label-lg shadow-sm">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Floating Action Button -->
+    <button id="add-note-fab" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Create new note" class="fab-3d fixed bottom-24 right-4 z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+    </button>
+
+    <!-- 6-Item 3D Floating Pill Bottom Navigation (Note active) -->
+    <nav aria-label="Primary navigation" class="dock-3d fixed bottom-4 left-3 right-3 max-w-[406px] mx-auto z-30 rounded-full bg-surface-bright/80 backdrop-blur-xl border border-surface-bright p-1.5">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../notes/Notes.html" aria-current="page" class="glass-row flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full bg-surface-bright text-primary-container">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sticky_note_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Note</span>
+          </a>
+        </li>
+        <li>
+          <a href="../planner/Planner.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Planner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../focus/Focus.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../budget/Budget.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">currency_rupee</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-layout-btn');
+      const layoutIcon = document.getElementById('layout-icon');
+      const grids = document.querySelectorAll('.notes-grid');
+      let isList = false;
+
+      toggleBtn.addEventListener('click', function () {
+        isList = !isList;
+        grids.forEach(function (g) {
+          g.classList.toggle('grid-cols-2', !isList);
+          g.classList.toggle('grid-cols-1', isList);
+        });
+        layoutIcon.textContent = isList ? 'grid_view' : 'view_agenda';
+      });
+
+      const filterBtns = document.querySelectorAll('.filter-chip');
+      const notes = document.querySelectorAll('[data-note]');
+      const searchInput = document.getElementById('note-search');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        notes.forEach(function (note) {
+          const text = note.textContent.toLowerCase();
+          const isPinned = note.getAttribute('data-pinned') === 'true';
+          const category = note.getAttribute('data-category');
+          const matchesFilter =
+            activeFilter === 'all' ||
+            (activeFilter === 'pinned' && isPinned) ||
+            category === activeFilter;
+          const matchesSearch = !query || text.includes(query);
+          note.hidden = !(matchesFilter && matchesSearch);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            const selected = b === btn;
+            b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            b.className = selected
+              ? 'filter-chip shrink-0 inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-gutter-md py-1.5 shadow-sm transition-colors duration-state-change'
+              : 'filter-chip shrink-0 inline-flex items-center gap-1 rounded-full bg-surface-bright/70 backdrop-blur-md border border-surface-bright px-gutter-md py-1.5 text-on-surface hover:bg-surface-bright transition-colors duration-state-change';
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      document.querySelectorAll('.note-check').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const span = cb.nextElementSibling;
+          if (!span) return;
+          span.classList.toggle('line-through', cb.checked);
+          span.classList.toggle('text-on-surface-variant', cb.checked);
+          span.classList.toggle('text-on-surface', !cb.checked);
+        });
+      });
+
+      const modal = document.getElementById('new-note-modal');
+      const openBtn = document.getElementById('add-note-fab');
+      const quickChecklistBtn = document.getElementById('quick-checklist-btn');
+      const quickVoiceBtn = document.getElementById('quick-voice-btn');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const cancelBtn = document.getElementById('cancel-note-btn');
+      const saveBtn = document.getElementById('save-note-btn');
+      const pinnedGrid = document.querySelector('#pinned-section .notes-grid');
+      const othersGrid = document.querySelector('#others-section .notes-grid');
+      const countLabel = document.getElementById('notes-count-label');
+      const titleInput = document.getElementById('new-note-title');
+      const bodyInput = document.getElementById('new-note-body');
+      const colorDots = document.querySelectorAll('.note-color-dot');
+      let selectedColor = 'bg-note-sky/90';
+
+      function updateCounts() {
+        const all = document.querySelectorAll('[data-note]').length;
+        const pinned = document.querySelectorAll('[data-note][data-pinned="true"]').length;
+        if (countLabel) countLabel.textContent = all + ' notes · ' + pinned + ' pinned';
+      }
+
+      function attachPinToggle(card) {
+        const header = card.querySelector('header');
+        if (!header || header.querySelector('.pin-toggle-btn')) return;
+        header.classList.add('flex', 'items-start', 'justify-between', 'gap-gutter-xs');
+        const existingIcon = header.querySelector('.material-symbols-outlined');
+        if (existingIcon) existingIcon.remove();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pin-toggle-btn inline-flex items-center justify-center w-6 h-6 rounded-full text-on-surface-variant hover:text-primary-container shrink-0';
+        const isPinned = card.getAttribute('data-pinned') === 'true';
+        btn.setAttribute('aria-label', isPinned ? 'Unpin note' : 'Pin note');
+        btn.innerHTML = '<span class="material-symbols-outlined text-base ' + (isPinned ? 'text-primary-container' : '') + '" style="font-variation-settings: \'FILL\' ' + (isPinned ? 1 : 0) + ';" aria-hidden="true">push_pin</span>';
+        btn.addEventListener('click', function () {
+          const nowPinned = card.getAttribute('data-pinned') !== 'true';
+          card.setAttribute('data-pinned', String(nowPinned));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          icon.style.fontVariationSettings = nowPinned ? "'FILL' 1" : "'FILL' 0";
+          icon.classList.toggle('text-primary-container', nowPinned);
+          btn.setAttribute('aria-label', nowPinned ? 'Unpin note' : 'Pin note');
+          (nowPinned ? pinnedGrid : othersGrid).prepend(card);
+          updateCounts();
+          applyFilters();
+        });
+        header.appendChild(btn);
+      }
+
+      notes.forEach(attachPinToggle);
+
+      colorDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          selectedColor = dot.getAttribute('data-color');
+          colorDots.forEach(function (d) {
+            const active = d === dot;
+            d.classList.toggle('border-2', active);
+            d.classList.toggle('border-primary-container', active);
+            d.classList.toggle('border', !active);
+            d.classList.toggle('border-outline-variant', !active);
+          });
+        });
+      });
+
+      function openModal(presetTitle, presetBody) {
+        if (presetTitle !== undefined) titleInput.value = presetTitle;
+        if (presetBody !== undefined) bodyInput.value = presetBody;
+        modal.hidden = false;
+        titleInput.focus();
+      }
+      function closeModal() { modal.hidden = true; }
+
+      openBtn.addEventListener('click', function () { openModal('', ''); });
+      quickChecklistBtn.addEventListener('click', function () {
+        openModal('Quick Checklist', '• Item 1\n• Item 2\n• Item 3');
+      });
+      quickVoiceBtn.addEventListener('click', function () {
+        openModal('Voice Memo', 'Recorded at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' — ');
+      });
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      saveBtn.addEventListener('click', function () {
+        const title = titleInput.value.trim() || 'Untitled note';
+        const body = bodyInput.value.trim() || 'Quick note added from Agami.';
+        const card = document.createElement('article');
+        card.setAttribute('data-note', '');
+        card.setAttribute('data-pinned', 'false');
+        card.setAttribute('data-category', body.includes('•') ? 'checklists' : 'ideas');
+        card.className = 'glass-card rounded-lg ' + selectedColor + ' backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm';
+        card.innerHTML = '<header><h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface"></h3></header><p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty whitespace-pre-line"></p>';
+        card.querySelector('h3').textContent = title;
+        card.querySelector('p').textContent = body;
+        attachPinToggle(card);
+        othersGrid.prepend(card);
+        titleInput.value = '';
+        bodyInput.value = '';
+        updateCounts();
+        closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>

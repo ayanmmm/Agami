@@ -1,0 +1,1 @@
+Create an Andriod app, like todo list note app. You can hotlink images from the html

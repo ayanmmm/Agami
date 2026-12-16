@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner (Matrix) — Agami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="435de88c47eb9559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00426D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D5A8A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A43B2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD7D69',
+        'on-secondary-container': '#71160B',
+        'tertiary': '#5B3700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B4C00',
+        'on-tertiary-container': '#FFC075',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#041C36',
+        'surface': '#F8F9FF',
+        'surface-dim': '#C6DBFD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FF',
+        'on-surface': '#041C36',
+        'surface-variant': '#DDE3EC',
+        'on-surface-variant': '#41474F',
+        'outline': '#727780',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#1C314C',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#99CBFF',
+        'note-sky': '#E3F1FD',
+        'note-peach': '#FDECE5',
+        'note-lavender': '#EEE9FE',
+        'note-mint': '#E4F5EC',
+        'note-sand': '#FDF3DE',
+        'quadrant-urgent-important': '#B91C1C',
+        'quadrant-urgent-unimportant': '#92400E',
+        'quadrant-not-urgent-important': '#166534',
+        'quadrant-not-urgent-unimportant': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .agami-mesh {
+      background-color: #F8F9FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(163, 213, 255, 0.82) 0px, transparent 52%),
+        radial-gradient(at 92% 35%, rgba(255, 198, 174, 0.72) 0px, transparent 48%),
+        radial-gradient(at 18% 82%, rgba(206, 192, 255, 0.72) 0px, transparent 55%),
+        radial-gradient(at 85% 92%, rgba(215, 232, 255, 0.62) 0px, transparent 50%);
+    }
+    .glass-card {
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      box-shadow:
+        0 14px 32px -6px rgba(4, 28, 54, 0.10),
+        0 4px 10px -2px rgba(4, 28, 54, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.04);
+    }
+    .glass-row {
+      box-shadow:
+        0 4px 12px -2px rgba(4, 28, 54, 0.06),
+        0 1px 2px rgba(4, 28, 54, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(4, 28, 54, 0.05);
+    }
+    .fab-3d {
+      background-image: linear-gradient(145deg, #BA4A3A 0%, #A43B2C 55%, #892D20 100%);
+      box-shadow:
+        0 14px 26px -4px rgba(164, 59, 44, 0.42),
+        0 4px 10px -2px rgba(164, 59, 44, 0.25),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 4px rgba(80, 14, 6, 0.35);
+    }
+    .dock-3d {
+      box-shadow:
+        0 18px 38px -8px rgba(4, 28, 54, 0.16),
+        0 6px 14px -4px rgba(4, 28, 54, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.05);
+    }
+    .orb-3d {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(163, 213, 255, 0.18) 100%);
+      box-shadow:
+        0 20px 40px -10px rgba(4, 28, 54, 0.10),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(0, 66, 109, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div class="agami-mesh min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col px-page-margin pt-4 pb-28 gap-gutter-md">
+
+    <!-- 3D Floating Atmospheric Glass Orbs -->
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-75"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute top-[48%] -left-12 w-32 h-32 rounded-full opacity-65"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute bottom-20 -right-8 w-28 h-28 rounded-full opacity-60"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-10 flex items-center justify-between py-1">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Planner</h1>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">6 active · 3 due today</p>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="planner-search-btn" type="button" aria-label="Search tasks" aria-expanded="false" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">search</span>
+        </button>
+        <a href="../calendar/Calendar.html" aria-label="Calendar view" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_today</span>
+        </a>
+        <a href="../more/More.html" aria-label="More options" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">more_vert</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Collapsible Search Bar -->
+    <div id="planner-search-bar" hidden class="relative z-10 rounded-full bg-surface-bright/75 backdrop-blur-xl border border-surface-bright px-3.5 py-2 flex items-center gap-2 glass-card">
+      <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">search</span>
+      <input id="planner-search-input" type="search" placeholder="Filter tasks..." aria-label="Filter tasks" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+      <button id="planner-search-clear" type="button" hidden aria-label="Clear search" class="inline-flex items-center justify-center w-6 h-6 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Unified Segmented View Pill -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="relative z-10 glass-card rounded-full bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-1">
+      <div role="tablist" aria-label="Planner views" class="grid grid-cols-3 gap-1">
+        <button type="button" role="tab" data-view="matrix" aria-selected="true" tabindex="0" class="planner-tab glass-row rounded-full bg-surface-bright text-primary-container py-2 px-3 font-label text-label-md transition-all duration-state-change">
+          Matrix
+        </button>
+        <button type="button" role="tab" data-view="kanban" aria-selected="false" tabindex="-1" class="planner-tab rounded-full text-on-surface-variant py-2 px-3 font-label text-label-md hover:text-on-surface transition-all duration-state-change">
+          Kanban
+        </button>
+        <button type="button" role="tab" data-view="timeline" aria-selected="false" tabindex="-1" class="planner-tab rounded-full text-on-surface-variant py-2 px-3 font-label text-label-md hover:text-on-surface transition-all duration-state-change">
+          Timeline
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Add + Hide Done Smart Bar -->
+    <div class="relative z-10 flex items-center gap-2">
+      <form id="planner-quick-form" class="glass-card flex-1 rounded-full bg-surface-bright/70 backdrop-blur-xl border border-surface-bright pl-3.5 pr-1.5 py-1 flex items-center gap-2">
+        <span class="material-symbols-outlined text-lg text-primary-container shrink-0" aria-hidden="true">bolt</span>
+        <input id="planner-quick-input" type="text" placeholder="Quick add to Do First..." aria-label="Quick add task" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <button type="submit" class="glass-row shrink-0 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm">Add</button>
+      </form>
+      <button id="planner-hide-done-btn" type="button" aria-pressed="false" class="glass-row shrink-0 inline-flex items-center gap-1 rounded-full bg-surface-bright/80 border border-surface-bright px-3 py-2 text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">visibility_off</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hide done</span>
+      </button>
+    </div>
+
+    <!-- View 1: 2x2 Eisenhower Matrix Grid -->
+    <main id="view-matrix" class="relative z-10 grid grid-cols-2 gap-gutter-md flex-1">
+      <!-- Q1: Do First -->
+      <section data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card min-h-[225px] rounded-lg bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-3 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-quadrant-urgent-important shrink-0"></span>
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-quadrant-urgent-important truncate">Do First</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="quadrant-count glass-row font-label text-label-sm rounded-full bg-surface-bright/85 px-2 py-0.5 text-on-surface-variant tabular-nums shrink-0">2</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button type="button" data-search="finalize q4 budget today" class="task-toggle searchable-task glass-row w-full text-left rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-urgent-important mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+            <span class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight">Finalize Q4 budget</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tabular-nums">Today, 17:00</span>
+            </span>
+          </button>
+          <button type="button" data-search="confirm dentist slot today" class="task-toggle searchable-task w-full text-left rounded-md bg-surface-bright/75 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-urgent-important mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+            <span class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight">Confirm dentist slot</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tabular-nums">Today, 14:30</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Q2: Delegate -->
+      <section data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card min-h-[225px] rounded-lg bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-3 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-quadrant-urgent-unimportant shrink-0"></span>
+            <h2 data-design-text-token="label-md" class="font-label text-label-md font-semibold text-quadrant-urgent-unimportant truncate">Delegate</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="quadrant-count font-label text-label-sm rounded-full bg-surface-bright/80 px-2 py-0.5 text-on-surface-variant tabular-nums shrink-0">1</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button type="button" data-search="pick up locker parcel today" class="task-toggle searchable-task w-full text-left rounded-md bg-surface-bright/75 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-urgent-unimportant mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+            <span class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight">Pick up locker parcel</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">Today, 19:00</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Q3: Schedule -->
+      <section data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card min-h-[225px] rounded-lg bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-3 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-quadrant-not-urgent-important shrink-0"></span>
+            <h2 data-design-text-token="label-md" class="font-label text-label-md font-semibold text-quadrant-not-urgent-important truncate">Schedule</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="quadrant-count font-label text-label-sm rounded-full bg-surface-bright/80 px-2 py-0.5 text-on-surface-variant tabular-nums shrink-0">2</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button type="button" data-search="weekend trip packing thu" class="task-toggle searchable-task w-full text-left rounded-md bg-surface-bright/75 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-not-urgent-important mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+            <span class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight">Weekend trip packing</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">Thu</span>
+            </span>
+          </button>
+          <button type="button" data-search="review reading notes sat" class="task-toggle searchable-task w-full text-left rounded-md bg-surface-bright/75 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-not-urgent-important mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+            <span class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight">Review reading notes</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">Sat</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Q4: Later -->
+      <section data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card min-h-[225px] rounded-lg bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-3 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-quadrant-not-urgent-unimportant shrink-0"></span>
+            <h2 data-design-text-token="label-md" class="font-label text-label-md font-semibold text-quadrant-not-urgent-unimportant truncate">Later</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="quadrant-count font-label text-label-sm rounded-full bg-surface-bright/80 px-2 py-0.5 text-on-surface-variant tabular-nums shrink-0">1</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button type="button" data-search="organize studio cables anytime" class="task-toggle searchable-task w-full text-left rounded-md bg-surface-bright/75 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-not-urgent-unimportant mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+            <span class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight">Organize studio cables</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">Anytime</span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Kanban Columns -->
+    <section id="view-kanban" hidden class="flex flex-col gap-gutter-md flex-1">
+      <div class="glass-card rounded-lg bg-surface-bright/60 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">To Do</h2>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-surface-bright/80 px-2 py-0.5 text-on-surface-variant tabular-nums">3</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="searchable-task rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center justify-between" data-search="finalize q4 budget urgent">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Finalize Q4 budget</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-error-container px-2 py-0.5 text-on-error-container">Urgent</span>
+          </div>
+          <div class="searchable-task rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center justify-between" data-search="pick up locker parcel today">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pick up locker parcel</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Today</span>
+          </div>
+          <div class="searchable-task rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center justify-between" data-search="weekend trip packing thu">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Weekend trip packing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Thu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-lg bg-surface-bright/60 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-primary">In Progress</h2>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-surface-bright/80 px-2 py-0.5 text-on-surface-variant tabular-nums">1</span>
+        </div>
+        <div class="searchable-task rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center justify-between" data-search="confirm dentist slot 14:30">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Confirm dentist slot</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-note-sky px-2 py-0.5 text-primary tabular-nums">14:30</span>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-lg bg-surface-bright/60 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-quadrant-not-urgent-important"></span>
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-quadrant-not-urgent-important">Done</h2>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-surface-bright/80 px-2 py-0.5 text-on-surface-variant tabular-nums">1</span>
+        </div>
+        <div class="rounded-md bg-surface-bright/60 border border-surface-bright px-3 py-2.5 flex items-center justify-between opacity-75">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface line-through">Morning hydration</span>
+          <span class="material-symbols-outlined text-base text-quadrant-not-urgent-important" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Timeline Schedule -->
+    <section id="view-timeline" hidden class="flex flex-col gap-gutter-md flex-1">
+      <div class="glass-card rounded-lg bg-surface-bright/60 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Today · Tue, 15 Dec</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-note-sky px-2 py-0.5 text-primary">3 events</span>
+        </div>
+        <div class="relative pl-4 border-l-2 border-primary-container/30 flex flex-col gap-gutter-sm">
+          <div class="searchable-task relative rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center gap-3" data-search="confirm dentist slot 14:30">
+            <span class="absolute -left-[21px] w-2.5 h-2.5 rounded-full bg-primary-container border-2 border-surface-bright"></span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">14:30</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Confirm dentist slot</span>
+          </div>
+          <div class="searchable-task relative rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center gap-3" data-search="finalize q4 budget 17:00">
+            <span class="absolute -left-[21px] w-2.5 h-2.5 rounded-full bg-quadrant-urgent-important border-2 border-surface-bright"></span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-quadrant-urgent-important tabular-nums">17:00</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Finalize Q4 budget</span>
+          </div>
+          <div class="searchable-task relative rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center gap-3" data-search="pick up locker parcel 19:00">
+            <span class="absolute -left-[21px] w-2.5 h-2.5 rounded-full bg-outline border-2 border-surface-bright"></span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">19:00</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pick up locker parcel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-lg bg-surface-bright/60 backdrop-blur-xl border border-surface-bright p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Later this week</h2>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="searchable-task rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center gap-3" data-search="weekend trip packing thu">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Thu</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Weekend trip packing</span>
+          </div>
+          <div class="searchable-task rounded-md bg-surface-bright/75 border border-surface-bright px-3 py-2.5 flex items-center gap-3" data-search="review reading notes sat">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Sat</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Review reading notes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Floating Action Button -->
+    <a href="../add-task/AddTask.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Add task" class="fab-3d fixed bottom-24 right-4 z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+    </a>
+
+    <!-- 6-Item 3D Floating Pill Bottom Navigation (Planner active) -->
+    <nav aria-label="Primary navigation" class="dock-3d fixed bottom-4 left-3 right-3 max-w-[406px] mx-auto z-30 rounded-full bg-surface-bright/80 backdrop-blur-xl border border-surface-bright p-1.5">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../notes/Notes.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">sticky_note_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Note</span>
+          </a>
+        </li>
+        <li>
+          <a href="../planner/Planner.html" aria-current="page" class="glass-row flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full bg-surface-bright text-primary-container">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Planner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../focus/Focus.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../budget/Budget.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">currency_rupee</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.planner-tab');
+      const views = {
+        matrix: document.getElementById('view-matrix'),
+        kanban: document.getElementById('view-kanban'),
+        timeline: document.getElementById('view-timeline')
+      };
+      const hideDoneBtn = document.getElementById('planner-hide-done-btn');
+      let hideDone = false;
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-view');
+          tabs.forEach(function (t) {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+            t.className = isSelected
+              ? 'planner-tab glass-row rounded-full bg-surface-bright text-primary-container py-2 px-3 font-label text-label-md transition-all duration-state-change'
+              : 'planner-tab rounded-full text-on-surface-variant py-2 px-3 font-label text-label-md hover:text-on-surface transition-all duration-state-change';
+          });
+          Object.keys(views).forEach(function (key) {
+            views[key].hidden = key !== target;
+          });
+        });
+      });
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.hidden = q.length === 0;
+        document.querySelectorAll('.searchable-task').forEach(function (item) {
+          const hay = (item.getAttribute('data-search') || item.textContent).toLowerCase();
+          const isDone = item.classList.contains('opacity-60');
+          const matchesSearch = q.length === 0 || hay.indexOf(q) !== -1;
+          const matchesDone = !hideDone || !isDone;
+          item.hidden = !(matchesSearch && matchesDone);
+        });
+      }
+
+      function bindMatrixToggle(btn) {
+        btn.addEventListener('click', function () {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const title = btn.querySelector('.task-title');
+          const done = icon.textContent.trim() === 'radio_button_unchecked';
+          icon.textContent = done ? 'check_circle' : 'radio_button_unchecked';
+          icon.style.fontVariationSettings = done ? "'FILL' 1" : "'FILL' 0";
+          title.classList.toggle('line-through', done);
+          btn.classList.toggle('opacity-60', done);
+
+          const card = btn.closest('section');
+          const remaining = card.querySelectorAll('.task-toggle:not(.opacity-60)').length;
+          const countEl = card.querySelector('.quadrant-count');
+          if (countEl) countEl.textContent = String(remaining);
+          applyFilters();
+        });
+      }
+
+      document.querySelectorAll('.task-toggle').forEach(bindMatrixToggle);
+
+      // Make Kanban & Timeline items 1-tap interactive
+      document.querySelectorAll('#view-kanban .searchable-task, #view-timeline .searchable-task').forEach(function (row) {
+        row.classList.add('cursor-pointer');
+        row.addEventListener('click', function () {
+          const done = row.classList.toggle('opacity-60');
+          const textEl = row.querySelector('.font-body');
+          if (textEl) textEl.classList.toggle('line-through', done);
+          applyFilters();
+        });
+      });
+
+      hideDoneBtn.addEventListener('click', function () {
+        hideDone = !hideDone;
+        hideDoneBtn.setAttribute('aria-pressed', String(hideDone));
+        hideDoneBtn.classList.toggle('bg-primary-container', hideDone);
+        hideDoneBtn.classList.toggle('text-on-primary-container', hideDone);
+        hideDoneBtn.classList.toggle('bg-surface-bright/80', !hideDone);
+        hideDoneBtn.classList.toggle('text-on-surface', !hideDone);
+        applyFilters();
+      });
+
+      // Quick add into Q1 (Do First)
+      const quickForm = document.getElementById('planner-quick-form');
+      const quickInput = document.getElementById('planner-quick-input');
+      const q1List = document.querySelector('#view-matrix section:first-child > div:last-child');
+      quickForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = quickInput.value.trim();
+        if (!val || !q1List) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-search', val.toLowerCase());
+        btn.className = 'task-toggle searchable-task glass-row w-full text-left rounded-md bg-surface-bright/80 border border-surface-bright px-2.5 py-2 flex items-start gap-2 hover:bg-surface-bright transition-colors duration-state-change';
+        btn.innerHTML =
+          '<span class="material-symbols-outlined shrink-0 text-[16px] text-quadrant-urgent-important mt-0.5" aria-hidden="true">radio_button_unchecked</span>' +
+          '<span class="flex flex-col min-w-0">' +
+          '<span data-design-text-token="label-md" class="task-title font-label text-label-md text-on-surface leading-tight"></span>' +
+          '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tabular-nums">Today · Quick</span>' +
+          '</span>';
+        btn.querySelector('.task-title').textContent = val;
+        bindMatrixToggle(btn);
+        q1List.prepend(btn);
+        const q1Card = q1List.closest('section');
+        const countEl = q1Card.querySelector('.quadrant-count');
+        if (countEl) countEl.textContent = String(q1Card.querySelectorAll('.task-toggle:not(.opacity-60)').length);
+        quickInput.value = '';
+      });
+
+      const searchBtn = document.getElementById('planner-search-btn');
+      const searchBar = document.getElementById('planner-search-bar');
+      const searchInput = document.getElementById('planner-search-input');
+      const searchClear = document.getElementById('planner-search-clear');
+
+      searchBtn.addEventListener('click', function () {
+        const isHidden = searchBar.hidden;
+        searchBar.hidden = !isHidden;
+        searchBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        if (isHidden) {
+          searchInput.focus();
+        } else {
+          searchInput.value = '';
+          applySearch();
+        }
+      });
+
+      function applySearch() { applyFilters(); }
+      searchInput.addEventListener('input', applySearch);
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        applySearch();
+        searchInput.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>

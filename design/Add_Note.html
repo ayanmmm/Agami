@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Note — Agami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="435de88c47eb9559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00426D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D5A8A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A43B2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD7D69',
+        'on-secondary-container': '#71160B',
+        'tertiary': '#5B3700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B4C00',
+        'on-tertiary-container': '#FFC075',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#041C36',
+        'surface': '#F8F9FF',
+        'surface-dim': '#C6DBFD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FF',
+        'on-surface': '#041C36',
+        'surface-variant': '#DDE3EC',
+        'on-surface-variant': '#41474F',
+        'outline': '#727780',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#1C314C',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#99CBFF',
+        'note-sky': '#E3F1FD',
+        'note-peach': '#FDECE5',
+        'note-lavender': '#EEE9FE',
+        'note-mint': '#E4F5EC',
+        'note-sand': '#FDF3DE',
+        'quadrant-urgent-important': '#B91C1C',
+        'quadrant-urgent-unimportant': '#92400E',
+        'quadrant-not-urgent-important': '#166534',
+        'quadrant-not-urgent-unimportant': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .agami-mesh {
+      background-color: #F8F9FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(163, 213, 255, 0.82) 0px, transparent 52%),
+        radial-gradient(at 92% 35%, rgba(255, 198, 174, 0.72) 0px, transparent 48%),
+        radial-gradient(at 18% 82%, rgba(206, 192, 255, 0.72) 0px, transparent 55%),
+        radial-gradient(at 85% 92%, rgba(215, 232, 255, 0.62) 0px, transparent 50%);
+    }
+    .glass-card {
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      box-shadow:
+        0 14px 32px -6px rgba(4, 28, 54, 0.10),
+        0 4px 10px -2px rgba(4, 28, 54, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.04);
+    }
+    .glass-row {
+      box-shadow:
+        0 4px 12px -2px rgba(4, 28, 54, 0.06),
+        0 1px 2px rgba(4, 28, 54, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(4, 28, 54, 0.05);
+    }
+    .glass-row:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 2px 6px -1px rgba(4, 28, 54, 0.06),
+        inset 0 1px 2px rgba(4, 28, 54, 0.06);
+    }
+    .fab-3d {
+      background-image: linear-gradient(145deg, #BA4A3A 0%, #A43B2C 55%, #892D20 100%);
+      box-shadow:
+        0 14px 26px -4px rgba(164, 59, 44, 0.42),
+        0 4px 10px -2px rgba(164, 59, 44, 0.25),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 4px rgba(80, 14, 6, 0.35);
+    }
+    .orb-3d {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(163, 213, 255, 0.18) 100%);
+      box-shadow:
+        0 20px 40px -10px rgba(4, 28, 54, 0.10),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(0, 66, 109, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div class="agami-mesh min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col px-page-margin pt-4 pb-6 gap-gutter-md">
+
+    <!-- 3D Floating Atmospheric Glass Orbs -->
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-75"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute top-[44%] -left-12 w-32 h-32 rounded-full opacity-65"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute bottom-20 -right-8 w-28 h-28 rounded-full opacity-60"></div>
+
+    <!-- Header -->
+    <header class="relative z-10 flex items-center justify-between py-1">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Capture</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">New note</h1>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="pin-btn" type="button" aria-pressed="false" aria-label="Pin note" class="glass-row inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all">
+          <span id="pin-icon" class="material-symbols-outlined text-xl" aria-hidden="true">push_pin</span>
+        </button>
+        <a href="../notes/Notes.html" aria-label="Close" class="glass-row inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Thumb-Zone Note Composer -->
+    <main class="relative z-10 mt-auto flex flex-col gap-gutter-md pt-4">
+      <!-- 1-Click Mode Switcher: Note / Checklist / Idea -->
+      <div class="grid grid-cols-3 gap-gutter-sm" role="tablist" aria-label="Note mode">
+        <button type="button" role="tab" aria-selected="true" data-mode="note" class="mode-tab glass-row rounded-full bg-primary-container text-on-primary-container py-2.5 px-3 transition-all">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Note</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mode="checklist" class="mode-tab glass-row rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface py-2.5 px-3 transition-all">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Checklist</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mode="idea" class="mode-tab glass-row rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface py-2.5 px-3 transition-all">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Idea</span>
+        </button>
+      </div>
+
+      <!-- Note Canvas Card -->
+      <section id="note-card" class="glass-card rounded-lg bg-note-sky/85 backdrop-blur-xl border border-surface-bright p-gutter-lg flex flex-col gap-gutter-md">
+        <input type="text" placeholder="Title" aria-label="Note title" class="w-full bg-transparent border-0 p-0 font-title text-title-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <textarea id="note-body" rows="4" placeholder="Write your note..." aria-label="Note content" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 resize-none"></textarea>
+        <div id="checklist-box" hidden class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <input type="checkbox" class="rounded-sm border-outline text-primary-container w-4 h-4">
+            <input type="text" placeholder="List item 1" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <input type="checkbox" class="rounded-sm border-outline text-primary-container w-4 h-4">
+            <input type="text" placeholder="List item 2" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+          <button id="add-check-item" type="button" class="self-start inline-flex items-center gap-1 text-primary-container pt-1">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Add item</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 1-Click Pastel Glass Color Tints -->
+      <section class="flex items-center justify-between px-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Card tint</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Sky tint" data-tint="bg-note-sky/85" class="tint-dot glass-row w-7 h-7 rounded-full bg-note-sky border-2 border-primary-container"></button>
+          <button type="button" aria-label="Peach tint" data-tint="bg-note-peach/85" class="tint-dot glass-row w-7 h-7 rounded-full bg-note-peach border border-surface-bright"></button>
+          <button type="button" aria-label="Lavender tint" data-tint="bg-note-lavender/85" class="tint-dot glass-row w-7 h-7 rounded-full bg-note-lavender border border-surface-bright"></button>
+          <button type="button" aria-label="Mint tint" data-tint="bg-note-mint/85" class="tint-dot glass-row w-7 h-7 rounded-full bg-note-mint border border-surface-bright"></button>
+          <button type="button" aria-label="Sand tint" data-tint="bg-note-sand/85" class="tint-dot glass-row w-7 h-7 rounded-full bg-note-sand border border-surface-bright"></button>
+        </div>
+      </section>
+
+      <!-- Save Note CTA -->
+      <a href="../notes/Notes.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="fab-3d w-full rounded-full bg-secondary text-on-secondary py-4 px-gutter-xl text-center hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save note</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pinBtn = document.getElementById('pin-btn');
+      const pinIcon = document.getElementById('pin-icon');
+      pinBtn.addEventListener('click', function () {
+        const pinned = pinBtn.getAttribute('aria-pressed') === 'true';
+        pinBtn.setAttribute('aria-pressed', String(!pinned));
+        pinBtn.classList.toggle('bg-primary-container', !pinned);
+        pinBtn.classList.toggle('text-on-primary-container', !pinned);
+        pinIcon.style.fontVariationSettings = pinned ? "'FILL' 0" : "'FILL' 1";
+      });
+
+      const tabs = document.querySelectorAll('.mode-tab');
+      const bodyEl = document.getElementById('note-body');
+      const checkEl = document.getElementById('checklist-box');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          const mode = t.getAttribute('data-mode');
+          tabs.forEach(function (item) {
+            const on = item === t;
+            item.setAttribute('aria-selected', on ? 'true' : 'false');
+            item.className = on
+              ? 'mode-tab glass-row rounded-full bg-primary-container text-on-primary-container py-2.5 px-3 transition-all'
+              : 'mode-tab glass-row rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface py-2.5 px-3 transition-all';
+          });
+          bodyEl.hidden = mode === 'checklist';
+          checkEl.hidden = mode !== 'checklist';
+        });
+      });
+
+      const addItemBtn = document.getElementById('add-check-item');
+      addItemBtn.addEventListener('click', function () {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-gutter-sm';
+        row.innerHTML = '<input type="checkbox" class="rounded-sm border-outline text-primary-container w-4 h-4" /><input type="text" placeholder="New item" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0" />';
+        checkEl.insertBefore(row, addItemBtn);
+        row.querySelector('input[type="text"]').focus();
+      });
+
+      const card = document.getElementById('note-card');
+      const dots = document.querySelectorAll('.tint-dot');
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () {
+          const tint = d.getAttribute('data-tint');
+          card.className = 'glass-card rounded-lg ' + tint + ' backdrop-blur-xl border border-surface-bright p-gutter-lg flex flex-col gap-gutter-md';
+          dots.forEach(function (other) {
+            other.classList.toggle('border-2', other === d);
+            other.classList.toggle('border-primary-container', other === d);
+            other.classList.toggle('border', other !== d);
+            other.classList.toggle('border-surface-bright', other !== d);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus — Agami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="435de88c47eb9559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00426D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D5A8A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A43B2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD7D69',
+        'on-secondary-container': '#71160B',
+        'tertiary': '#5B3700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7B4C00',
+        'on-tertiary-container': '#FFC075',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#041C36',
+        'surface': '#F8F9FF',
+        'surface-dim': '#C6DBFD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FF',
+        'on-surface': '#041C36',
+        'surface-variant': '#DDE3EC',
+        'on-surface-variant': '#41474F',
+        'outline': '#727780',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#1C314C',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#99CBFF',
+        'note-sky': '#E3F1FD',
+        'note-peach': '#FDECE5',
+        'note-lavender': '#EEE9FE',
+        'note-mint': '#E4F5EC',
+        'note-sand': '#FDF3DE',
+        'quadrant-urgent-important': '#B91C1C',
+        'quadrant-urgent-unimportant': '#92400E',
+        'quadrant-not-urgent-important': '#166534',
+        'quadrant-not-urgent-unimportant': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .agami-mesh {
+      background-color: #F8F9FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(163, 213, 255, 0.82) 0px, transparent 52%),
+        radial-gradient(at 92% 35%, rgba(255, 198, 174, 0.72) 0px, transparent 48%),
+        radial-gradient(at 18% 82%, rgba(206, 192, 255, 0.72) 0px, transparent 55%),
+        radial-gradient(at 85% 92%, rgba(215, 232, 255, 0.62) 0px, transparent 50%);
+    }
+    .glass-card {
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      box-shadow:
+        0 14px 32px -6px rgba(4, 28, 54, 0.10),
+        0 4px 10px -2px rgba(4, 28, 54, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.04);
+    }
+    .glass-row {
+      box-shadow:
+        0 4px 12px -2px rgba(4, 28, 54, 0.06),
+        0 1px 2px rgba(4, 28, 54, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(4, 28, 54, 0.05);
+    }
+    .icon-3d {
+      box-shadow:
+        0 6px 12px -3px rgba(4, 28, 54, 0.12),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(4, 28, 54, 0.08);
+    }
+    .fab-3d {
+      background-image: linear-gradient(145deg, #BA4A3A 0%, #A43B2C 55%, #892D20 100%);
+      box-shadow:
+        0 14px 26px -4px rgba(164, 59, 44, 0.42),
+        0 4px 10px -2px rgba(164, 59, 44, 0.25),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 4px rgba(80, 14, 6, 0.35);
+    }
+    .dock-3d {
+      box-shadow:
+        0 18px 38px -8px rgba(4, 28, 54, 0.16),
+        0 6px 14px -4px rgba(4, 28, 54, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(4, 28, 54, 0.05);
+    }
+    .orb-3d {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(163, 213, 255, 0.18) 100%);
+      box-shadow:
+        0 20px 40px -10px rgba(4, 28, 54, 0.10),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(0, 66, 109, 0.08);
+    }
+    .dial-3d {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(235, 243, 255, 0.68) 65%, rgba(215, 232, 255, 0.58) 100%);
+      box-shadow:
+        0 24px 48px -10px rgba(4, 28, 54, 0.16),
+        0 8px 18px -4px rgba(4, 28, 54, 0.08),
+        inset 0 3px 6px rgba(255, 255, 255, 0.98),
+        inset 0 -6px 14px rgba(4, 28, 54, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div class="agami-mesh min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col px-page-margin pt-4 pb-28 gap-gutter-md">
+
+    <!-- 3D Floating Atmospheric Glass Orbs -->
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-75"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute top-[42%] -left-12 w-32 h-32 rounded-full opacity-65"></div>
+    <div aria-hidden="true" class="orb-3d pointer-events-none absolute bottom-20 -right-8 w-28 h-28 rounded-full opacity-60"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-10 flex items-center justify-between py-1">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Focus</h1>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Today · 45m completed · 2 sessions</p>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="ambient-btn" type="button" aria-label="Toggle ambient sound" class="glass-row inline-flex items-center gap-1 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright px-3 h-9 text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-lg text-primary-container" aria-hidden="true">music_note</span>
+          <span id="ambient-label" data-design-text-token="label-md" class="font-label text-label-md">Rain</span>
+        </button>
+        <a href="../settings/Settings.html" aria-label="Timer settings" class="glass-row inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright text-on-surface hover:bg-surface-bright transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">tune</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Mode Switcher Pill -->
+    <div class="relative z-10 glass-card rounded-full bg-surface-bright/55 backdrop-blur-xl border border-surface-bright p-1 grid grid-cols-3 gap-1" role="tablist" aria-label="Timer mode">
+      <button type="button" data-mode="focus" role="tab" aria-selected="true" class="mode-tab glass-row rounded-full bg-surface-bright text-primary-container py-2 px-3 text-label-md font-label transition-all duration-state-change">Focus</button>
+      <button type="button" data-mode="short" role="tab" aria-selected="false" class="mode-tab rounded-full text-on-surface-variant py-2 px-3 text-label-md font-label hover:text-on-surface transition-all duration-state-change">Short break</button>
+      <button type="button" data-mode="long" role="tab" aria-selected="false" class="mode-tab rounded-full text-on-surface-variant py-2 px-3 text-label-md font-label hover:text-on-surface transition-all duration-state-change">Long break</button>
+    </div>
+
+    <!-- Interactive Task Context Strip with 1-Tap Done -->
+    <div class="relative z-10 w-full glass-card rounded-lg bg-surface-bright/60 backdrop-blur-xl border border-surface-bright px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+      <button id="focus-task-btn" type="button" class="flex-1 text-left flex items-center gap-gutter-sm min-w-0 hover:opacity-85 transition-opacity duration-state-change">
+        <span class="icon-3d w-8 h-8 rounded-full flex items-center justify-center text-primary-container shrink-0" style="background: linear-gradient(145deg, #F0F8FF 0%, #D3EAFC 100%);">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">bolt</span>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Linked task · tap to switch</span>
+          <span id="focus-task-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Finalize Q4 budget</span>
+        </div>
+      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="focus-done-task-btn" type="button" aria-label="Mark linked task done" class="glass-row inline-flex items-center gap-1 rounded-full bg-note-mint border border-surface-bright px-2.5 py-1 text-quadrant-not-urgent-important hover:bg-surface-bright active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">check</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Done</span>
+        </button>
+        <div class="glass-row flex items-center gap-1 rounded-full bg-surface-bright/85 border border-surface-bright px-2.5 py-1">
+          <span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span id="focus-session-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">2/4</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Balanced Timer Stage with Thumb-Zone Controls -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-between gap-gutter-md pt-1">
+      <!-- Centered Dial & Tag -->
+      <div class="my-auto flex flex-col items-center gap-gutter-md">
+        <button id="focus-label-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="glass-row inline-flex items-center gap-1.5 rounded-full bg-surface-bright/80 backdrop-blur-md border border-surface-bright px-3.5 py-1.5 text-on-surface hover:bg-surface-bright active:scale-95 transition-all duration-state-change">
+          <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+          <span id="focus-label-text" data-design-text-token="label-md" class="font-label text-label-md">Deep work</span>
+          <span class="material-symbols-outlined text-sm text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- 3D Sculpted Liquid Glass Dial -->
+        <button id="focus-dial-btn" type="button" aria-label="Toggle focus timer" class="dial-3d relative w-60 h-60 rounded-full border border-surface-bright flex flex-col items-center justify-center gap-1 active:scale-[0.98] transition-transform duration-state-change">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(4, 28, 54, 0.08)" stroke-width="1.5" stroke-dasharray="2 10"></circle>
+            <g transform="rotate(135 120 120)">
+              <circle cx="120" cy="120" r="102" fill="none" stroke="rgba(4, 28, 54, 0.08)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="481 641"></circle>
+              <circle id="focus-progress-arc" cx="120" cy="120" r="102" fill="none" stroke="#1D5A8A" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="120 641"></circle>
+            </g>
+            <circle id="focus-thumb" cx="48" cy="120" r="6.5" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          </svg>
+          <span id="focus-time" data-design-text-token="display-lg" class="font-mono text-[42px] leading-none font-medium tracking-tight text-on-surface tabular-nums relative z-10">25:00</span>
+          <span id="focus-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-1 relative z-10">Tap dial to start</span>
+        </button>
+      </div>
+
+      <!-- Bottom Thumb-Reachable Controls -->
+      <div class="w-full flex flex-col items-center gap-gutter-md">
+        <!-- Quick Presets & Fine Adjusters -->
+        <div class="flex items-center justify-center gap-gutter-xs w-full">
+          <button id="focus-minus-btn" type="button" aria-label="Decrease 5 minutes" class="glass-row w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright flex items-center justify-center text-on-surface hover:bg-surface-bright active:scale-95 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" data-preset="15" class="focus-preset glass-row rounded-full bg-surface-bright/70 backdrop-blur-md border border-surface-bright text-on-surface px-3 py-1.5 text-label-md font-label hover:bg-surface-bright transition-colors duration-state-change">15m</button>
+          <button type="button" data-preset="25" class="focus-preset glass-row rounded-full bg-primary-container text-on-primary-container px-3 py-1.5 text-label-md font-label transition-colors duration-state-change">25m</button>
+          <button type="button" data-preset="45" class="focus-preset glass-row rounded-full bg-surface-bright/70 backdrop-blur-md border border-surface-bright text-on-surface px-3 py-1.5 text-label-md font-label hover:bg-surface-bright transition-colors duration-state-change">45m</button>
+          <button type="button" data-preset="60" class="focus-preset glass-row rounded-full bg-surface-bright/70 backdrop-blur-md border border-surface-bright text-on-surface px-3 py-1.5 text-label-md font-label hover:bg-surface-bright transition-colors duration-state-change">60m</button>
+          <button id="focus-plus-btn" type="button" aria-label="Increase 5 minutes" class="glass-row w-9 h-9 rounded-full bg-surface-bright/75 backdrop-blur-md border border-surface-bright flex items-center justify-center text-on-surface hover:bg-surface-bright active:scale-95 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <!-- Primary Thumb Action Row -->
+        <div class="w-full flex items-center gap-gutter-sm">
+          <button id="focus-reset-btn" type="button" aria-label="Reset timer" class="glass-row w-12 h-12 shrink-0 rounded-full bg-surface-bright/80 backdrop-blur-md border border-surface-bright text-on-surface flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">refresh</span>
+          </button>
+          <button id="focus-start-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="fab-3d flex-1 rounded-full bg-secondary text-on-secondary py-3.5 px-gutter-xl hover:opacity-95 active:scale-95 transition-transform duration-state-change inline-flex items-center justify-center gap-2">
+            <span id="focus-start-icon" class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span id="focus-start-text" data-design-text-token="label-lg" class="font-label text-label-lg">Start focus</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 6-Item 3D Floating Pill Bottom Navigation (Focus active) -->
+    <nav aria-label="Primary navigation" class="dock-3d fixed bottom-4 left-3 right-3 max-w-[406px] mx-auto z-30 rounded-full bg-surface-bright/80 backdrop-blur-xl border border-surface-bright p-1.5">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../notes/Notes.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">sticky_note_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Note</span>
+          </a>
+        </li>
+        <li>
+          <a href="../planner/Planner.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Planner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../focus/Focus.html" aria-current="page" class="glass-row flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full bg-surface-bright text-primary-container">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../budget/Budget.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">currency_rupee</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-on-surface hover:bg-surface-bright/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const arc = document.getElementById('focus-progress-arc');
+      const thumb = document.getElementById('focus-thumb');
+      const timeEl = document.getElementById('focus-time');
+      const hintEl = document.getElementById('focus-hint');
+      const dialBtn = document.getElementById('focus-dial-btn');
+      const minusBtn = document.getElementById('focus-minus-btn');
+      const plusBtn = document.getElementById('focus-plus-btn');
+      const resetBtn = document.getElementById('focus-reset-btn');
+      const labelBtn = document.getElementById('focus-label-btn');
+      const labelText = document.getElementById('focus-label-text');
+      const taskBtn = document.getElementById('focus-task-btn');
+      const taskName = document.getElementById('focus-task-name');
+      const ambientBtn = document.getElementById('ambient-btn');
+      const ambientLabel = document.getElementById('ambient-label');
+      const startBtn = document.getElementById('focus-start-btn');
+      const startText = document.getElementById('focus-start-text');
+      const startIcon = document.getElementById('focus-start-icon');
+      const doneTaskBtn = document.getElementById('focus-done-task-btn');
+      const sessionCountEl = document.getElementById('focus-session-count');
+      const presets = document.querySelectorAll('.focus-preset');
+      const modeTabs = document.querySelectorAll('.mode-tab');
+
+      const labels = ['Deep work', 'Study', 'Reading', 'Design', 'Admin'];
+      const tasks = ['Finalize Q4 budget', 'Review reading notes', 'Weekend trip packing', 'Studio UI polish'];
+      const ambients = ['Rain', 'Lo-fi', 'Cafe', 'Off'];
+      const activePreset = ['bg-primary-container', 'text-on-primary-container', 'shadow-sm'];
+      const inactivePreset = ['bg-surface-bright/65', 'backdrop-blur-md', 'border', 'border-surface-bright', 'text-on-surface', 'hover:bg-surface-bright'];
+
+      let labelIndex = 0;
+      let taskIndex = 0;
+      let ambientIndex = 0;
+      let sessionsDone = 2;
+      let minutes = 25;
+      let secondsLeft = 25 * 60;
+      let mode = 'focus';
+      let isRunning = false;
+      let timerId = null;
+
+      function syncPresets() {
+        presets.forEach(function (btn) {
+          const val = Number(btn.getAttribute('data-preset'));
+          const isMatch = val === minutes;
+          activePreset.forEach(function (c) { btn.classList.toggle(c, isMatch); });
+          inactivePreset.forEach(function (c) { btn.classList.toggle(c, !isMatch); });
+        });
+      }
+
+      function renderDial() {
+        const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const ss = String(secondsLeft % 60).padStart(2, '0');
+        timeEl.textContent = mm + ':' + ss;
+        const ratio = Math.max(0.05, Math.min(1, secondsLeft / (60 * 60)));
+        const arcLen = Math.round(ratio * 481);
+        arc.setAttribute('stroke-dasharray', arcLen + ' 641');
+        const angleDeg = 135 + ratio * 270;
+        const rad = (angleDeg * Math.PI) / 180;
+        const cx = 120 + 102 * Math.cos(rad);
+        const cy = 120 + 102 * Math.sin(rad);
+        thumb.setAttribute('cx', cx.toFixed(1));
+        thumb.setAttribute('cy', cy.toFixed(1));
+        syncPresets();
+      }
+
+      function syncRunState() {
+        startIcon.textContent = isRunning ? 'pause' : 'play_arrow';
+        startText.textContent = isRunning ? 'Pause' : (mode === 'focus' ? 'Start focus' : 'Start break');
+        hintEl.textContent = isRunning ? 'Session in progress' : 'Tap dial to start';
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      modeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          mode = tab.getAttribute('data-mode');
+          isRunning = false;
+          stopTimer();
+          minutes = mode === 'focus' ? 25 : (mode === 'short' ? 5 : 15);
+          secondsLeft = minutes * 60;
+          modeTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'mode-tab glass-row rounded-full bg-surface-bright text-primary-container py-2 px-3 text-label-md font-label transition-all duration-state-change'
+              : 'mode-tab rounded-full text-on-surface-variant py-2 px-3 text-label-md font-label hover:text-on-surface transition-all duration-state-change';
+          });
+          syncRunState();
+          renderDial();
+        });
+      });
+
+      presets.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          minutes = Number(btn.getAttribute('data-preset'));
+          secondsLeft = minutes * 60;
+          isRunning = false;
+          stopTimer();
+          syncRunState();
+          renderDial();
+        });
+      });
+
+      minusBtn.addEventListener('click', function () {
+        minutes = Math.max(5, minutes - 5);
+        secondsLeft = minutes * 60;
+        renderDial();
+      });
+
+      plusBtn.addEventListener('click', function () {
+        minutes = Math.min(60, minutes + 5);
+        secondsLeft = minutes * 60;
+        renderDial();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        isRunning = false;
+        stopTimer();
+        minutes = mode === 'focus' ? 25 : (mode === 'short' ? 5 : 15);
+        secondsLeft = minutes * 60;
+        syncRunState();
+        renderDial();
+      });
+
+      labelBtn.addEventListener('click', function () {
+        labelIndex = (labelIndex + 1) % labels.length;
+        labelText.textContent = labels[labelIndex];
+      });
+
+      taskBtn.addEventListener('click', function () {
+        taskIndex = (taskIndex + 1) % tasks.length;
+        taskName.textContent = tasks[taskIndex];
+      });
+
+      doneTaskBtn.addEventListener('click', function () {
+        sessionsDone = Math.min(4, sessionsDone + 1);
+        if (sessionCountEl) sessionCountEl.textContent = sessionsDone + '/4';
+        taskIndex = (taskIndex + 1) % tasks.length;
+        taskName.textContent = tasks[taskIndex];
+      });
+
+      ambientBtn.addEventListener('click', function () {
+        ambientIndex = (ambientIndex + 1) % ambients.length;
+        ambientLabel.textContent = ambients[ambientIndex];
+      });
+
+      function toggleRun() {
+        isRunning = !isRunning;
+        if (isRunning) {
+          timerId = setInterval(function () {
+            if (secondsLeft > 0) {
+              secondsLeft -= 1;
+              renderDial();
+            } else {
+              isRunning = false;
+              stopTimer();
+              syncRunState();
+            }
+          }, 1000);
+        } else {
+          stopTimer();
+        }
+        syncRunState();
+      }
+
+      dialBtn.addEventListener('click', toggleRun);
+      startBtn.addEventListener('click', toggleRun);
+
+      syncRunState();
+      renderDial();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Agami",
+  "description": "Liquid glass personal productivity and life organizer with tasks, Eisenhower matrix planner, notes, focus timer, budget tracker, routines, and occasions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

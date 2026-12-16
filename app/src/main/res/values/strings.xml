@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Agami - Notes &amp; Plan</string>
+    <string name="auth_title">Agami</string>
+    <string name="auth_subtitle">Liquid Glass workspace for tasks, notes, focus, routines, and monthly budgets.</string>
+    <string name="continue_without_login">Continue without login</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="optional_cloud_sync">Optional · Cloud backup &amp; sync</string>
+    <string name="agami_edition_footer">Agami · Liquid Glass Edition</string>
+    <!-- Placeholder so GoogleAuthHelper compiles without google-services.json.
+         When you add google-services.json the google-services plugin generates this
+         value automatically — remove this line then to avoid a duplicate resource. -->
+    <string name="default_web_client_id" translatable="false"></string>
+</resources>
