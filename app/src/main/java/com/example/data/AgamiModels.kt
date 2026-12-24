@@ -85,7 +85,9 @@ enum class DockTabId(val code: String, val label: String) {
     FOCUS("FOCUS", "Focus"),
     BUDGET("BUDGET", "Budget"),
     ROUTINES("ROUTINES", "Routines"),
-    OCCASIONS("OCCASIONS", "Occasions");
+    OCCASIONS("OCCASIONS", "Occasions"),
+    GROCERIES("GROCERIES", "Groceries"),
+    CALENDAR("CALENDAR", "Calendar");
 
     companion object {
         val defaultMiddleTabs = listOf(NOTE, PLANNER, FOCUS, BUDGET)
@@ -106,6 +108,7 @@ data class UserProfile(
     val focusMinutesToday: Int = 45,
     val focusSessionsToday: Int = 2,
     val streakDays: Int = 12,
+    val notesListView: Boolean = false,
     val dockTabs: List<String> = listOf("NOTE", "PLANNER", "FOCUS", "BUDGET"),
     val seeded: Boolean = false,
     @ServerTimestamp val createdAt: Timestamp? = null,

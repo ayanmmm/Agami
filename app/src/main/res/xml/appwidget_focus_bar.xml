@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="40dp"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:resizeMode="horizontal|vertical"
+    android:initialLayout="@layout/wg_focus_bar"
+    android:previewLayout="@layout/wg_focus_bar"
+    android:description="@string/wg_name_focus_bar"
+    android:label="@string/wg_name_focus_bar">
+</appwidget-provider>

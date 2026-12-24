@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/wg_day0" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="S" />
+            <TextView android:id="@+id/wg_day1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="M" />
+            <TextView android:id="@+id/wg_day2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="T" />
+            <TextView android:id="@+id/wg_day3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="W" />
+            <TextView android:id="@+id/wg_day4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="T" />
+            <TextView android:id="@+id/wg_day5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="F" />
+            <TextView android:id="@+id/wg_day6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="S" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/wg_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agami widget palette (derived from the Compose M3 tokens) -->
+    <color name="wg_ink">#FF041C36</color>
+    <color name="wg_ink_muted">#FF41474F</color>
+    <color name="wg_ink_faint">#9941474F</color>
+    <color name="wg_blue">#FF00426D</color>
+    <color name="wg_blue2">#FF1D5A8A</color>
+    <color name="wg_terracotta">#FFA43B2C</color>
+    <color name="wg_terracotta_light">#FFFFDAD0</color>
+    <color name="wg_green">#FF166534</color>
+    <color name="wg_green_bar">#FF22C55E</color>
+    <color name="wg_red">#FFB91C1C</color>
+    <color name="wg_amber">#FF92400E</color>
+    <color name="wg_quadrant_q1">#FFB91C1C</color>
+    <color name="wg_quadrant_q2">#FF92400E</color>
+    <color name="wg_quadrant_q3">#FF166534</color>
+    <color name="wg_quadrant_q4">#FF1E40AF</color>
+    <color name="wg_pastel_sky">#FFE3F1FD</color>
+    <color name="wg_pastel_peach">#FFFDECE5</color>
+    <color name="wg_pastel_lav">#FFEEE9FE</color>
+    <color name="wg_pastel_mint">#FFE4F5EC</color>
+    <color name="wg_pastel_sand">#FFFDF3DE</color>
+    <color name="wg_bar">#FF3B82F6</color>
+    <color name="wg_card_accent">#33FFFFFF</color>
+    <color name="wg_note_sky">#FFE3F1FD</color>
+    <color name="wg_note_peach">#FFFDECE5</color>
+    <color name="wg_note_lav">#FFEEE9FE</color>
+    <color name="wg_note_mint">#FFE4F5EC</color>
+    <color name="wg_note_sand">#FFFDF3DE</color>
+    <color name="wg_note_neutral">#FFF1F5F9</color>
+</resources>

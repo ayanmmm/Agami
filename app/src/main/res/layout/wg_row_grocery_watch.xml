@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/wg_gro_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/wg_ink"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:text="Tomatoes · 1 kg" />
+
+        <TextView
+            android:id="@+id/wg_gro_store"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/wg_ink_muted"
+            android:textSize="11sp"
+            android:text="" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/wg_gro_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/wg_ink"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:text="₹38" />
+
+    <TextView
+        android:id="@+id/wg_gro_pct"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/wg_chip_green"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/wg_ink"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:text="-12%" />
+</LinearLayout>

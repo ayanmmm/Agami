@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
@@ -34,7 +33,6 @@ import androidx.compose.material.icons.filled.Dock
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.HorizontalDivider
@@ -50,7 +48,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,7 +56,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -68,19 +64,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.credentials.CredentialManager
 import com.example.R
-import com.example.auth.signOut
 import com.example.data.DockTabId
 import com.example.data.UserProfile
 import com.example.ui.AgamiRoutes
 import com.example.ui.components.BackCircleButton
+import com.example.ui.components.DockSlotSpec
 import com.example.ui.components.GlassCard
 import com.example.ui.components.GlassRowSurface
 import com.example.ui.components.Icon3dOrb
 import com.example.ui.components.PrimaryCta3dButton
 import com.example.ui.components.toDockSlotSpec
 import com.example.ui.theme.AgamiError
+import com.example.ui.theme.AgamiErrorContainer
 import com.example.ui.theme.AgamiOnSurface
 import com.example.ui.theme.AgamiOnSurfaceVariant
 import com.example.ui.theme.AgamiPrimaryContainer
@@ -101,6 +97,7 @@ import com.example.ui.theme.IconSkyBottom
 import com.example.ui.theme.IconSkyTop
 import com.example.ui.theme.NoteMint
 import com.example.ui.theme.QuadrantNotUrgentImportant
+import com.example.ui.theme.QuadrantUrgentImportant
 
 @Composable
 fun EditDockScreen(
@@ -126,7 +123,7 @@ fun EditDockScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Header
+        // Header with design subtitle
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -134,36 +131,23 @@ fun EditDockScreen(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 BackCircleButton(
                     contentDescription = "Back to More",
                     onClick = onBack,
                     testTag = "edit_dock_back_button"
                 )
-                Text(
-                    text = "Edit Dock",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = AgamiOnSurface
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .clip(CircleShape)
-                    .testTag("reset_dock_button")
-                    .clickable(role = Role.Button) {
-                        selectedTabs.clear()
-                        selectedTabs.addAll(DockTabId.defaultMiddleTabs)
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                GlassRowSurface(shape = CircleShape, containerColor = AgamiSurfaceBright.copy(alpha = 0.84f)) {
+                Column {
                     Text(
-                        text = "Reset",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = AgamiPrimaryContainer,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                        text = "Edit Dock",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = AgamiOnSurface
+                    )
+                    Text(
+                        text = "Add or remove up to 4 shortcuts",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = AgamiOnSurfaceVariant
                     )
                 }
             }
@@ -182,7 +166,7 @@ fun EditDockScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Live Dock Preview",
+                    text = "Live Dock Preview (tap − to remove)",
                     style = MaterialTheme.typography.labelMedium,
                     color = AgamiOnSurfaceVariant
                 )
@@ -220,6 +204,7 @@ fun EditDockScreen(
                             icon = spec.unselectedIcon,
                             label = spec.label,
                             selected = false,
+                            hasRemoveBadge = true,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -233,98 +218,200 @@ fun EditDockScreen(
             }
 
             Text(
-                text = "Home and More stay anchored. Choose up to 4 shortcuts in between.",
+                text = "Home and More stay fixed. Remove a shortcut to free a slot.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AgamiOnSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
         }
 
-        // Bottom Controls
+        // Sections: In your dock / Available to add
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            DockSectionHeader(
+                title = "In your dock",
+                countLabel = "${selectedTabs.size} active",
+                accent = QuadrantUrgentImportant
+            )
+            val allTabs = DockTabId.entries
+            val availableTabs = allTabs.filter { it !in selectedTabs }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "Tap to pin or unpin",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = AgamiOnSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
-
-                val allTabs = DockTabId.entries
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    allTabs.chunked(2).forEach { pair ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            pair.forEach { tab ->
-                                val pinned = tab in selectedTabs
-                                val spec = tab.toDockSlotSpec()
-                                GlassCard(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .minimumInteractiveComponentSize()
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .testTag("dock_toggle_${tab.code}")
-                                        .clickable(role = Role.Checkbox) {
-                                            if (pinned) {
-                                                selectedTabs.remove(tab)
-                                            } else if (selectedTabs.size < 4) {
-                                                selectedTabs.add(tab)
-                                            } else {
-                                                onShowMessage("Unpin a shortcut first (max 4 middle tabs)")
-                                            }
-                                        },
-                                    shape = RoundedCornerShape(20.dp),
-                                    containerColor = if (pinned) AgamiSurfaceBright.copy(alpha = 0.86f) else AgamiSurfaceBright.copy(alpha = 0.56f),
-                                    borderColor = if (pinned) AgamiPrimaryContainer else AgamiSurfaceBright,
-                                    borderWidth = if (pinned) 2.dp else 1.dp,
-                                    elevation = if (pinned) 8.dp else 3.dp,
-                                    contentPadding = PaddingValues(12.dp)
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = spec.unselectedIcon,
-                                                contentDescription = spec.label,
-                                                tint = if (pinned) AgamiPrimaryContainer else AgamiOnSurfaceVariant,
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                            Text(
-                                                text = spec.label,
-                                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
-                                                color = AgamiOnSurface
-                                            )
-                                        }
-                                        Icon(
-                                            imageVector = if (pinned) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
-                                            contentDescription = if (pinned) "Pinned" else "Unpinned",
-                                            tint = if (pinned) AgamiPrimaryContainer else AgamiOnSurfaceVariant,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                }
-                            }
+                selectedTabs.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        pair.forEach { tab ->
+                            val spec = tab.toDockSlotSpec()
+                            DockToggleTile(
+                                spec = spec,
+                                active = true,
+                                actionLabel = "−",
+                                testTag = "dock_remove_${tab.code}",
+                                onClick = { selectedTabs.remove(tab) },
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
             }
 
+            DockSectionHeader(
+                title = "Available to add",
+                countLabel = "${availableTabs.size} ready",
+                accent = AgamiPrimaryContainer
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                availableTabs.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        pair.forEach { tab ->
+                            val spec = tab.toDockSlotSpec()
+                            DockToggleTile(
+                                spec = spec,
+                                active = false,
+                                actionLabel = "+",
+                                testTag = "dock_add_${tab.code}",
+                                onClick = {
+                                    if (selectedTabs.size < 4) {
+                                        selectedTabs.add(tab)
+                                    } else {
+                                        onShowMessage("Unpin a shortcut first (max 4 middle tabs)")
+                                    }
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Bottom controls: Reset (left) + Save CTA (right)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .clip(CircleShape)
+                    .testTag("reset_dock_button")
+                    .clickable(role = Role.Button) {
+                        selectedTabs.clear()
+                        selectedTabs.addAll(DockTabId.defaultMiddleTabs)
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                GlassRowSurface(shape = CircleShape, containerColor = AgamiSurfaceBright.copy(alpha = 0.9f)) {
+                    Text(
+                        text = "Reset",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = AgamiOnSurface,
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp)
+                    )
+                }
+            }
             PrimaryCta3dButton(
                 text = "Save dock layout",
                 testTag = "save_dock_button",
+                modifier = Modifier.weight(1f),
                 onClick = { onSaveDock(selectedTabs.toList()) }
             )
+        }
+    }
+}
+
+@Composable
+private fun DockSectionHeader(
+    title: String,
+    countLabel: String,
+    accent: Color
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelMedium,
+            color = AgamiOnSurfaceVariant
+        )
+        Text(
+            text = countLabel,
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = accent
+        )
+    }
+}
+
+@Composable
+private fun DockToggleTile(
+    spec: DockSlotSpec,
+    active: Boolean,
+    actionLabel: String,
+    testTag: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    GlassCard(
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .clip(RoundedCornerShape(20.dp))
+            .testTag(testTag)
+            .clickable(role = Role.Checkbox, onClick = onClick),
+        shape = RoundedCornerShape(20.dp),
+        containerColor = if (active) AgamiSurfaceBright.copy(alpha = 0.9f) else AgamiSurfaceBright.copy(alpha = 0.5f),
+        borderColor = if (active) AgamiPrimaryContainer else AgamiSurfaceBright,
+        borderWidth = if (active) 1.dp else 1.dp,
+        elevation = if (active) 6.dp else 3.dp,
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    imageVector = if (active) spec.selectedIcon else spec.unselectedIcon,
+                    contentDescription = spec.label,
+                    tint = if (active) AgamiPrimaryContainer else AgamiOnSurfaceVariant,
+                    modifier = Modifier.size(20.dp)
+                )
+                Text(
+                    text = spec.label,
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                    color = if (active) AgamiOnSurface else AgamiOnSurfaceVariant
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(if (active) AgamiErrorContainer else AgamiSurfaceBright.copy(alpha = 0.7f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = actionLabel,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (active) AgamiError else AgamiOnSurfaceVariant,
+                    modifier = Modifier
+                        .size(16.dp)
+                        .align(Alignment.Center)
+                )
+            }
         }
     }
 }
@@ -334,6 +421,7 @@ private fun PreviewDockSlot(
     icon: ImageVector,
     label: String,
     selected: Boolean,
+    hasRemoveBadge: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -347,12 +435,26 @@ private fun PreviewDockSlot(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = if (selected) AgamiPrimaryContainer else AgamiOnSurface,
-                modifier = Modifier.size(18.dp)
-            )
+            Box {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    tint = if (selected) AgamiPrimaryContainer else AgamiOnSurface,
+                    modifier = Modifier.size(18.dp)
+                )
+                if (hasRemoveBadge) {
+                    Text(
+                        text = "−",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White,
+                        modifier = Modifier
+                            .size(12.dp)
+                            .clip(CircleShape)
+                            .background(QuadrantUrgentImportant)
+                            .align(Alignment.TopEnd)
+                    )
+                }
+            }
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = label,
@@ -378,9 +480,6 @@ fun SettingsScreen(
 ) {
     BackHandler(onBack = onBack)
 
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
     var syncStatus by remember { mutableStateOf("Synced") }
 
     val initial = profile.displayName.firstOrNull()?.uppercaseChar()?.toString() ?: "A"
@@ -447,7 +546,7 @@ fun SettingsScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = if (isSignedIn) "Cloud Synced · INR (₹)" else "Local Workspace · Saved on device",
+                                text = "Personal Workspace · INR (₹)",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = AgamiOnSurfaceVariant
                             )
@@ -456,7 +555,7 @@ fun SettingsScreen(
 
                     GlassRowSurface(shape = CircleShape, containerColor = NoteMint) {
                         Text(
-                            text = if (isSignedIn) "Synced" else "Local",
+                            text = "Synced",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = QuadrantNotUrgentImportant,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -589,16 +688,16 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Icon3dOrb(
-                                icon = if (isSignedIn) Icons.Filled.CloudDone else Icons.Filled.PhoneAndroid,
+                                icon = Icons.Filled.CloudDone,
                                 tint = QuadrantNotUrgentImportant,
                                 topColor = IconMintTop,
                                 bottomColor = IconMintBottom,
-                                contentDescription = if (isSignedIn) "Cloud Backup & Sync" else "Local Storage",
+                                contentDescription = "Local Backup & Sync",
                                 size = 36.dp,
                                 iconSize = 18.dp
                             )
                             Text(
-                                text = if (isSignedIn) "Cloud Backup & Sync" else "Local Storage",
+                                text = "Local Backup & Sync",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = AgamiOnSurface
                             )
@@ -610,43 +709,8 @@ fun SettingsScreen(
                         )
                     }
 
-                    HorizontalDivider(color = AgamiSurfaceBright)
-
-                    if (isSignedIn) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .minimumInteractiveComponentSize()
-                                .testTag("settings_sign_out_row")
-                                .clickable(role = Role.Button) {
-                                    onSignedOut()
-                                    signOut(credentialManager = credentialManager, scope = scope)
-                                }
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                Icon3dOrb(
-                                    icon = Icons.AutoMirrored.Filled.Logout,
-                                    tint = AgamiError,
-                                    topColor = IconPeachTop,
-                                    bottomColor = IconPeachBottom,
-                                    contentDescription = "Sign out",
-                                    size = 36.dp,
-                                    iconSize = 18.dp
-                                )
-                                Text(
-                                    text = "Sign out of Google",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = AgamiError
-                                )
-                            }
-                        }
-                    } else {
+                    if (!isSignedIn) {
+                        HorizontalDivider(color = AgamiSurfaceBright)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()

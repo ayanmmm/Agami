@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:resizeMode="horizontal|vertical"
+    android:initialLayout="@layout/wg_quick_note"
+    android:previewLayout="@layout/wg_quick_note"
+    android:description="@string/wg_name_quick_note"
+    android:label="@string/wg_name_quick_note">
+</appwidget-provider>

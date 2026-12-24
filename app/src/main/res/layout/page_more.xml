@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stitch "More" hub: small "Agami" over a 22sp "More" header, round glass
+     settings button; the lower-anchored hub stacks Daily Life tiles, Finance
+     cards and the Application row card above the dock. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingStart="@dimen/sp_screen"
+    android:paddingEnd="@dimen/sp_screen"
+    android:paddingTop="@dimen/sp_header_v"
+    android:paddingBottom="@dimen/sp_bottom_clearance">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Header: "Agami" small, "More" 22sp, settings round button. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Agami.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0"
+                    android:text="Agami"
+                    android:textSize="11sp" />
+
+                <TextView
+                    style="@style/Text.Agami.PageTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="More" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/more_settings_btn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/stitch_circle_glass"
+                android:contentDescription="Settings"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_settings"
+                android:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Lower-anchored hub: pushed to the bottom of the viewport. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="vertical"
+                android:paddingTop="16dp">
+
+                <!-- Daily Life: 3-col grid of 96dp glass tiles; the tiles
+                     (pastel icon circles + label) are built in code and
+                     appended into more_daily_life_grid. -->
+                <TextView
+                    android:id="@+id/more_daily_life_heading"
+                    style="@style/Text.Agami.GroupHeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Daily Life" />
+
+                <LinearLayout
+                    android:id="@+id/more_daily_life_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <!-- Finance: 2-col glass cards (built in code). -->
+                <TextView
+                    android:id="@+id/more_finance_heading"
+                    style="@style/Text.Agami.GroupHeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Finance" />
+
+                <LinearLayout
+                    android:id="@+id/more_finance_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <!-- Module groups that do not belong to a hub grid
+                     (Productivity) are appended here at runtime. -->
+                <LinearLayout
+                    android:id="@+id/more_module_groups"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="vertical" />
+
+                <!-- Application: glass card with divide-y rows. -->
+                <TextView
+                    android:id="@+id/more_application_heading"
+                    style="@style/Text.Agami.GroupHeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Application" />
+
+                <LinearLayout
+                    android:id="@+id/more_application_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/glass_card"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/sp_card_pad"
+                    android:paddingEnd="@dimen/sp_card_pad" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stitch Liquid Glass tokens: spacing (4pt system), radii, component sizes. -->
+<resources>
+    <!-- Spacing (stitch gutter 4/8/12/16/24). -->
+    <dimen name="sp_screen">16dp</dimen>
+    <dimen name="sp_header_h">16dp</dimen>
+    <dimen name="sp_header_v">8dp</dimen>
+    <dimen name="sp_card_gap">12dp</dimen>
+    <dimen name="sp_card_pad">16dp</dimen>
+    <dimen name="sp_inner_pad">12dp</dimen>
+    <dimen name="sp_heading_desc">4dp</dimen>
+    <dimen name="sp_heading_content">12dp</dimen>
+    <dimen name="sp_icon_text">8dp</dimen>
+    <dimen name="sp_list_item">8dp</dimen>
+    <dimen name="sp_section">16dp</dimen>
+    <dimen name="sp_btn_h">16dp</dimen>
+    <dimen name="sp_btn_v">10dp</dimen>
+    <dimen name="sp_menu_icon_text">12dp</dimen>
+    <dimen name="sp_grid_gap">12dp</dimen>
+    <!-- Bottom scroll clearance: pages that scroll track the dock (72dp). -->
+    <dimen name="sp_bottom_clearance">72dp</dimen>
+
+    <!-- Card / glass radii (stitch sm 8 / md 16 / lg 24 / xl 28 / full pill). -->
+    <dimen name="radius_card">24dp</dimen>
+    <dimen name="radius_inner">16dp</dimen>
+    <dimen name="radius_chip">9999dp</dimen>
+    <dimen name="radius_button">9999dp</dimen>
+    <dimen name="dock_radius">32dp</dimen>
+    <dimen name="dock_tab_radius">24dp</dimen>
+    <dimen name="radius_search">24dp</dimen>
+    <dimen name="radius_segment">9999dp</dimen>
+
+    <!-- Component sizes. -->
+    <dimen name="dock_height">64dp</dimen>
+    <dimen name="dock_icon">22dp</dimen>
+    <dimen name="dock_margin_h">12dp</dimen>
+    <dimen name="dock_margin_bottom">8dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="fab_icon">24dp</dimen>
+    <dimen name="fab_gap">16dp</dimen>
+    <dimen name="fab_elevation">4dp</dimen>
+    <dimen name="header_icon">24dp</dimen>
+    <dimen name="icon_general">22dp</dimen>
+    <dimen name="icon_inline">20dp</dimen>
+    <dimen name="btn_height">48dp</dimen>
+    <dimen name="touch_min">48dp</dimen>
+    <dimen name="search_height">48dp</dimen>
+    <dimen name="menu_row_height">52dp</dimen>
+
+    <!-- Floating dock: bar, inset active tab, icon/label metrics. -->
+    <dimen name="dock_bar_height">64dp</dimen>
+    <dimen name="dock_bar_radius">32dp</dimen>
+    <dimen name="dock_pad_h">4dp</dimen>
+    <dimen name="dock_pad_v">6dp</dimen>
+    <dimen name="dock_tab_height">48dp</dimen>
+    <dimen name="dock_tab_inset">2dp</dimen>
+    <dimen name="dock_icon_size">22dp</dimen>
+    <dimen name="dock_label_size">11sp</dimen>
+    <dimen name="dock_label_min">10sp</dimen>
+    <dimen name="dock_icon_label_gap">3dp</dimen>
+    <dimen name="dock_container_margin">72dp</dimen>
+</resources>

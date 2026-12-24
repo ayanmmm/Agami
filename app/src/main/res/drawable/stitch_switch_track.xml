@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stitch switch: translucent action track when on. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#401D5A8A" />
+    <item android:color="#59C1C7D0" />
+</selector>

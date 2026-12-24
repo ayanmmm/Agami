@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wg_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/wg_chip"
+    android:padding="6dp"
+    android:layout_marginTop="4dp">
+
+    <View
+        android:id="@+id/wg_item_tint"
+        android:layout_width="8dp"
+        android:layout_height="34dp"
+        android:background="@color/wg_pastel_sky" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="8dp">
+
+        <TextView
+            android:id="@+id/wg_item_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/wg_ink"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:text="Item" />
+
+        <TextView
+            android:id="@+id/wg_item_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/wg_ink_muted"
+            android:textSize="11sp"
+            android:text="sub" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/wg_item_action"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:contentDescription="@null"
+        android:src="@drawable/wg_check_off" />
+</LinearLayout>

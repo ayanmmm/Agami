@@ -101,12 +101,14 @@ fun NotesScreen(
     onNavigateToEditor: (NoteItem?) -> Unit,
     onTogglePin: (NoteItem) -> Unit,
     onToggleChecklistItem: (NoteItem, Int) -> Unit,
+    onToggleNotesViewMode: (Boolean) -> Unit,
+    notesListView: Boolean = false,
     onQuickSaveNote: (title: String, body: String, mode: NoteMode, color: NoteColorTint) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var activeFilter by remember { mutableStateOf(NoteFilter.ALL) }
-    var isListView by remember { mutableStateOf(false) }
+    var isListView by remember { mutableStateOf(notesListView) }
     var modalTitle by remember { mutableStateOf("") }
     var modalBody by remember { mutableStateOf("") }
     var modalColor by remember { mutableStateOf(NoteColorTint.SKY) }
@@ -165,7 +167,7 @@ fun NotesScreen(
                     TopCircleActionButton(
                         icon = if (isListView) Icons.Filled.GridView else Icons.Filled.ViewAgenda,
                         contentDescription = if (isListView) "Switch to grid view" else "Switch to list view",
-                        onClick = { isListView = !isListView },
+                        onClick = { onToggleNotesViewMode(!isListView) },
                         testTag = "notes_layout_toggle"
                     )
                     TopCircleActionButton(

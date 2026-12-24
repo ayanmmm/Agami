@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -311,7 +312,9 @@ private fun AgamiNavHost(
             AgamiRoutes.BUDGET,
             AgamiRoutes.MORE,
             AgamiRoutes.OCCASIONS,
-            AgamiRoutes.ROUTINES
+            AgamiRoutes.ROUTINES,
+            AgamiRoutes.GROCERIES,
+            AgamiRoutes.CALENDAR
         )
     }
 
@@ -337,6 +340,9 @@ private fun AgamiNavHost(
 
     Scaffold(
         containerColor = Color.Transparent,
+        // Screens self-pad the status bar (windowInsetsPadding(statusBars)), so keep the
+        // Scaffold content un-insetted to avoid a doubled top gap. Keyboard handling is
+        // done at the shell level with Modifier.imePadding() in AgamiWorkspaceShell.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
@@ -375,6 +381,7 @@ private fun AgamiNavHost(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .imePadding()
                 .padding(bottom = innerPadding.calculateBottomPadding().coerceAtMost(0.dp))
         ) {
             NavHost(
@@ -433,6 +440,8 @@ private fun AgamiNavHost(
                         },
                         onTogglePin = { viewModel.toggleNotePinned(it) },
                         onToggleChecklistItem = { note, idx -> viewModel.toggleChecklistItem(note, idx) },
+                        onToggleNotesViewMode = { viewModel.toggleNotesListView(it) },
+                        notesListView = data.profile.notesListView,
                         onQuickSaveNote = { title, body, mode, color ->
                             viewModel.saveNote(
                                 noteId = null,

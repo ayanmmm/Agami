@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating frosted-glass dock pill. Theme-aware: every colour resolves via
+     @color refs (light in values/, dark in values-night/).
+     Three layers, all with a matching 32dp corner radius and NO side offsets,
+     so there are no rectangular shadow edges or vertical rim lines near the
+     capsule boundary:
+       (a) a soft bottom-only shadow sliver (the View's own elevation adds the
+           real ambient shadow on all sides);
+       (b) the translucent glass body with a top-to-bottom gradient + 1dp border;
+       (c) a top-only light gradient rim (a fill, not a stroke, so it never
+           draws vertical edge segments). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- (a) Soft shadow peeking out ~3dp below the capsule (no side offset). -->
+    <item android:bottom="-3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/dock_shadow" />
+            <corners android:radius="@dimen/dock_bar_radius" />
+        </shape>
+    </item>
+    <!-- (b) Translucent glass body with a top-to-bottom gradient and a 1dp border. -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/dock_glass"
+                android:endColor="@color/dock_glass_grad" />
+            <corners android:radius="@dimen/dock_bar_radius" />
+            <stroke android:width="1dp" android:color="@color/dock_border" />
+        </shape>
+    </item>
+    <!-- (c) Glass sheen: a top-only vertical gradient fill (NOT a stroke, so it
+         never draws vertical edge segments near the capsule boundary). Bright
+         at the top, fading to transparent by the middle. -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/dock_highlight"
+                android:centerColor="@android:color/transparent"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="@dimen/dock_bar_radius" />
+        </shape>
+    </item>
+</layer-list>

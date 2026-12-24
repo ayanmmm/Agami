@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Complete night theme (must mirror the light theme's items; missing items
+     would fall back to the default Material3 dark theme, losing the gradient
+     background and glass styling). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.Agami" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/action</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/lavender</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="colorTertiary">@color/sky</item>
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Agami.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/Sheet.Agami.Dialog</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Agami</item>
+    </style>
+
+    <style name="Theme.Agami.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/glass_bg_alt</item>
+        <item name="colorSurfaceContainerHigh">@color/card_elevated</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>

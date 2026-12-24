@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stitch pastel mesh: near-white base with soft glows approximated by layered
+     linear gradients (sky top-left, peach right, lavender bottom-left).
+     Night: values-night/colors.xml provides the dark stops. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/mesh_base" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:angle="315"
+                android:startColor="@color/mesh_sky"
+                android:centerColor="@color/mesh_base"
+                android:endColor="@color/mesh_base"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:angle="0"
+                android:startColor="#00000000"
+                android:endColor="@color/mesh_peach"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:angle="225"
+                android:startColor="#00000000"
+                android:endColor="@color/mesh_lavender"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

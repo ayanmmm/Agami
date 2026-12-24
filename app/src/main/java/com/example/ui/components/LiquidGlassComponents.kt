@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CurrencyRupee
 import androidx.compose.material.icons.filled.Favorite
@@ -32,13 +34,16 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.ShoppingBasket
 import androidx.compose.material.icons.filled.StickyNote2
+import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.ShoppingBasket
 import androidx.compose.material.icons.outlined.StickyNote2
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -335,6 +340,7 @@ fun Fab3dButton(
 ) {
     Box(
         modifier = modifier
+            .imePadding()
             .size(56.dp)
             .shadow(
                 elevation = 14.dp,
@@ -443,6 +449,7 @@ fun FloatingPillDock(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .imePadding()
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         contentAlignment = Alignment.BottomCenter
@@ -564,5 +571,17 @@ fun DockTabId.toDockSlotSpec(): DockSlotSpec = when (this) {
         label = "Occasions",
         selectedIcon = Icons.Filled.Favorite,
         unselectedIcon = Icons.Outlined.FavoriteBorder
+    )
+    DockTabId.GROCERIES -> DockSlotSpec(
+        route = AgamiRoutes.GROCERIES,
+        label = "Groceries",
+        selectedIcon = Icons.Filled.ShoppingBasket,
+        unselectedIcon = Icons.Outlined.ShoppingBasket
+    )
+    DockTabId.CALENDAR -> DockSlotSpec(
+        route = AgamiRoutes.CALENDAR,
+        label = "Calendar",
+        selectedIcon = Icons.Filled.CalendarToday,
+        unselectedIcon = Icons.Outlined.CalendarToday
     )
 }

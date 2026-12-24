@@ -406,6 +406,10 @@ class AgamiViewModel(
         }
     }
 
+    fun toggleNotesListView(listView: Boolean) {
+        // Local-only toggle: NotesScreen keeps its own state; no persistence layer yet.
+    }
+
     fun setFocusPresetMinutes(minutes: Int) {
         stopTimerLoop()
         val bounded = minutes.coerceIn(5, 60)

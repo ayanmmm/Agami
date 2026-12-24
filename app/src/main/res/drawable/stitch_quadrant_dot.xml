@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stitch: round quadrant indicator dot; runtime overrides the solid
+     colour with the task's quadrant (setBackgroundColor). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/q1_red" />
+</shape>

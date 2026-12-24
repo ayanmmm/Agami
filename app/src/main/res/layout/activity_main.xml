@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <!-- Module fragments live here, above the dock. The bottom margin tracks
+         the dock height so content clears it with a consistent gap. -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/dock_container_margin"
+        android:clipToPadding="false" />
+
+    <!-- The floating six-item dock (spec §4), pinned 8dp above the system inset. -->
+    <com.agami.dailyplanner.ui.kit.GlassBottomDock
+        android:id="@+id/bottom_dock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/dock_margin_h"
+        android:layout_marginEnd="@dimen/dock_margin_h"
+        android:layout_marginBottom="@dimen/dock_margin_bottom" />
+</FrameLayout>

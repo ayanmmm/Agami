@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid glass card: 20dp corners, 1dp edge highlight (top sheen), 1dp
+     glass border, ~60% translucent surface. Colors resolve via @color refs, so
+     the same drawable renders correctly in light and dark. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- (a) Translucent surface. -->
+    <item>
+        <shape>
+            <solid android:color="@color/glass_bg" />
+            <corners android:radius="@dimen/radius_card" />
+            <padding android:padding="@dimen/sp_card_pad" />
+        </shape>
+    </item>
+    <!-- (b) 1px top sheen (a fill gradient, not a stroke) for a liquid edge. -->
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/glass_highlight"
+                android:centerColor="@android:color/transparent"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="@dimen/radius_card" />
+        </shape>
+    </item>
+    <!-- (c) 1dp glass border. -->
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="@dimen/radius_card" />
+            <stroke android:width="1dp" android:color="@color/glass_border" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="3dp"
+    android:paddingBottom="3dp">
+
+    <View
+        android:id="@+id/wg_legend_dot"
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:background="@drawable/wg_dot"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/wg_legend_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:textColor="@color/wg_ink"
+        android:textSize="11sp"
+        android:text="Rent" />
+</LinearLayout>

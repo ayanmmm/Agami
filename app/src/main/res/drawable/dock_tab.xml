@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inset active-tab capsule: glass pill + top sheen. Theme-aware via @color refs.
+     Two layers, both with a matching 24dp corner radius and no side offsets:
+       (a) translucent glass capsule with a 1dp border;
+       (b) a top-only vertical sheen as a fill gradient (not a stroke), so no
+           vertical lines appear at the capsule's left/right edges. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- (a) Translucent glass capsule with a 1dp border. -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/dock_tab_glass" />
+            <corners android:radius="@dimen/dock_tab_radius" />
+            <stroke android:width="1dp" android:color="@color/dock_tab_border" />
+        </shape>
+    </item>
+    <!-- (b) Top-only glass sheen: vertical fill gradient, bright at the top,
+         fading to transparent by the middle. A fill (not a stroke) avoids the
+         vertical edge artifacts of the old top-rim outline. -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/dock_highlight"
+                android:centerColor="@android:color/transparent"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="@dimen/dock_tab_radius" />
+        </shape>
+    </item>
+</layer-list>

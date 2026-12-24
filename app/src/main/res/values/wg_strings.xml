@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_name_budget_overview">Agami Budget</string>
+    <string name="wg_name_calendar_tasks">Agami Calendar</string>
+    <string name="wg_name_calendar_timeline">Agami Timeline</string>
+    <string name="wg_name_daily_rings">Agami Today</string>
+    <string name="wg_name_eisenhower">Agami Plan</string>
+    <string name="wg_name_focus_bar">Agami Focus</string>
+    <string name="wg_name_focus_hours">Agami Focus Hours</string>
+    <string name="wg_name_focus_timer">Agami Focus Timer</string>
+    <string name="wg_name_grocery_watch">Agami Grocery Watch</string>
+    <string name="wg_name_habit_heat_map">Agami Habits</string>
+    <string name="wg_name_occasion_countdown">Agami Occasion</string>
+    <string name="wg_name_pinned_notes">Agami Pinned Notes</string>
+    <string name="wg_name_quick_add">Agami Quick Add</string>
+    <string name="wg_name_quick_expense">Agami Quick Expense</string>
+    <string name="wg_name_quick_note">Agami Quick Note</string>
+    <string name="wg_name_task_completions">Agami Tasks</string>
+    <string name="wg_name_today_routine">Agami Routine</string>
+    <string name="wg_name_today_tasks">Agami Today\'s Tasks</string>
+    <string name="wg_name_upcoming_occasions">Agami Occasions</string>
+    <string name="wg_name_weekly_routines">Agami Weekly</string>
+</resources>

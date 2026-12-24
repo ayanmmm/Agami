@@ -750,7 +750,7 @@ fun CalendarScreen(
         when (selectedOffset) {
             0 -> data.tasks.filter { it.dueDateLabel.equals("Today", true) || it.quadrant == "Q1" }
             1 -> data.tasks.filter { it.dueDateLabel.equals("Tomorrow", true) || it.dueDateLabel.equals("Thu", true) }
-            else -> data.tasks.filter { !it.dueDateLabel.equals("Today", true) }
+            else -> data.tasks.filter { !it.dueDateLabel.equals("Today", true) && !it.dueDateLabel.equals("Yesterday", true) }
         }
     }
 

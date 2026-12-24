@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:resizeMode="horizontal|vertical"
+    android:initialLayout="@layout/wg_today_rings"
+    android:previewLayout="@layout/wg_today_rings"
+    android:description="@string/wg_name_daily_rings"
+    android:label="@string/wg_name_daily_rings">
+</appwidget-provider>

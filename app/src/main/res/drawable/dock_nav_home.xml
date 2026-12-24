@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dock icon: Home. Outlined, theme-aware via @color/dock_icon_inactive. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4,12 L12,5 L20,12 M6,11 V19 H10 V14 H14 V19 H18 V11"
+        android:strokeColor="@color/dock_icon_inactive"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stitch "Agami Liquid Glass" tokens (dark mirror). -->
+<resources>
+    <!-- Mesh background stops: deep navy with subtle blue/violet glows. -->
+    <color name="mesh_base">#0B1322</color>
+    <color name="mesh_sky">#101C30</color>
+    <color name="mesh_peach">#231A20</color>
+    <color name="mesh_lavender">#1B1830</color>
+    <color name="sky">#101C30</color>
+    <color name="peach">#231A20</color>
+    <color name="lavender">#1B1830</color>
+    <color name="gradient_sky">#101C30</color>
+    <color name="gradient_peach">#231A20</color>
+    <color name="gradient_lavender">#1B1830</color>
+
+    <color name="text_primary">#EAF1FF</color>
+    <color name="text_secondary">#B6C4D6</color>
+    <color name="action">#8DC9F0</color>
+    <color name="action_dark">#6AAED4</color>
+    <color name="on_action">#0B1322</color>
+    <color name="fab_icon_color">#0B1322</color>
+
+    <color name="secondary">#D97C6C</color>
+    <color name="fab_action">#D97C6C</color>
+
+    <!-- Dark dock: translucent navy capsule, brighter active icon. -->
+    <color name="dock_glass">#A6202536</color>
+    <color name="dock_glass_grad">#7A202536</color>
+    <color name="dock_border">#2EFFFFFF</color>
+    <color name="dock_highlight">#1FFFFFFF</color>
+    <color name="dock_tab_glass">#33FFFFFF</color>
+    <color name="dock_tab_border">#29FFFFFF</color>
+    <color name="dock_icon_active">#99CBFF</color>
+    <color name="dock_icon_inactive">#EAF1FF</color>
+    <color name="dock_shadow">#4D000000</color>
+    <color name="dock_ripple">#1A8DC9F0</color>
+
+    <color name="success">#5FB888</color>
+    <color name="error">#F08A82</color>
+    <color name="warning">#E4B45A</color>
+
+    <color name="border">#415268</color>
+    <color name="glass_bg">#99263449</color>
+    <color name="glass_bg_alt">#80263449</color>
+    <color name="glass_border">#4D415268</color>
+    <color name="glass_highlight">#1FFFFFFF</color>
+    <color name="glass_stroke">#66415268</color>
+    <color name="card_elevated">#4D263449</color>
+
+    <!-- Dark note tints: muted desaturated pastels that read on navy. -->
+    <color name="note_sky">#1C2A3F</color>
+    <color name="note_peach">#2E2430</color>
+    <color name="note_lavender">#26223B</color>
+    <color name="note_mint">#1E2E2A</color>
+    <color name="note_sand">#2E291F</color>
+
+    <color name="q1_red">#E06E6E</color>
+    <color name="q2_amber">#EDB25C</color>
+    <color name="q3_green">#6FBF8A</color>
+    <color name="q4_blue">#7EA3E0</color>
+
+    <color name="focus_ring_track">#4D7EA3E0</color>
+    <color name="focus_ring_progress">#8DC9F0</color>
+
+    <color name="accent_blue">#7EA3E0</color>
+    <color name="accent_purple">#A292EC</color>
+    <color name="accent_teal">#54C0AE</color>
+    <color name="accent_pink">#EC8FA8</color>
+    <color name="accent_grey">#8A9AA8</color>
+
+    <!-- Legacy tokens still read by existing layouts. -->
+    <color name="tab_selected">#344E68</color>
+</resources>

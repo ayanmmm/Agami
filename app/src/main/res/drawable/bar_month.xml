@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Month-navigator bar: glass surface, radius_card corners, 1dp glass
+     border. Carries NO content padding (unlike glass_card) so the 48dp
+     min-touch targets fit inside the 56dp row. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/glass_bg" />
+    <corners android:radius="@dimen/radius_card" />
+    <stroke android:width="1dp" android:color="@color/glass_border" />
+</shape>
