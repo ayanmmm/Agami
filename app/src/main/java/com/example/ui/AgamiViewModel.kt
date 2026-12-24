@@ -1,5 +1,6 @@
 package com.example.ui
 
+import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AgamiDataSource
@@ -488,28 +489,33 @@ class AgamiViewModel(
             _focusTimer.update { it.copy(running = true) }
             timerJob = viewModelScope.launch {
                 while (_focusTimer.value.running && _focusTimer.value.secondsLeft > 0) {
+                    val startedAt = SystemClock.elapsedRealtime()
                     delay(1000L)
+                    // Tick against wall clock, not a 1s-per-iteration assumption: a delayed
+                    // resumption (app backgrounded) otherwise makes the countdown drift slow.
+                    val elapsedSecs =
+                        ((SystemClock.elapsedRealtime() - startedAt) / 1000L).toInt().coerceAtLeast(1)
                     _focusTimer.update { state ->
                         if (state.running && state.secondsLeft > 0) {
-                            state.copy(secondsLeft = state.secondsLeft - 1)
+                            state.copy(secondsLeft = (state.secondsLeft - elapsedSecs).coerceAtLeast(0))
                         } else state
                     }
-                }
-                if (_focusTimer.value.secondsLeft == 0 && _focusTimer.value.running) {
-                    val completedMinutes = _focusTimer.value.selectedMinutes
-                    val wasFocus = _focusTimer.value.mode == FocusMode.FOCUS
-                    _focusTimer.update {
-                        it.copy(running = false, secondsLeft = it.selectedMinutes * 60)
-                    }
-                    if (wasFocus) {
-                        repository.recordFocusSession(
-                            minutesCompleted = completedMinutes,
-                            currentMinutesToday = profile.focusMinutesToday,
-                            currentSessionsToday = profile.focusSessionsToday
-                        )
-                        _snackbarMessage.value = "Focus session logged (+${completedMinutes}m)"
-                    } else {
-                        _snackbarMessage.value = "Break complete"
+                    val now = _focusTimer.value
+                    if (now.secondsLeft == 0 && now.running) {
+                        val wasFocus = now.mode == FocusMode.FOCUS
+                        _focusTimer.update { it.copy(running = false, secondsLeft = it.selectedMinutes * 60) }
+                        if (wasFocus) {
+                            val profileNow = (workspaceState.value as? UiState.Success)?.data?.profile ?: profile
+                            repository.recordFocusSession(
+                                minutesCompleted = now.selectedMinutes,
+                                currentMinutesToday = profileNow.focusMinutesToday,
+                                currentSessionsToday = profileNow.focusSessionsToday
+                            )
+                            _snackbarMessage.value = "Focus session logged (+${now.selectedMinutes}m)"
+                        } else {
+                            _snackbarMessage.value = "Break complete"
+                        }
+                        break
                     }
                 }
             }

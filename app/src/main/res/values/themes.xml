@@ -2,4 +2,8 @@
 <resources>
 
     <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
+
+    <!-- Referenced by Theme.Agami (night); kept minimal so AAPT can link. -->
+    <style name="Sheet.Agami.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog" />
+    <style name="Anim.Agami" parent="@android:style/Animation" />
 </resources>

@@ -29,5 +29,6 @@ class WgQuickExpenseProvider : AgamiWidgetBase() {
         val amount = intent.getStringExtra("amount")?.toIntOrNull() ?: return
         WidgetData.logExpense(context, amount)
         refreshSelf(context)
+        refreshAll(context)
     }
 }

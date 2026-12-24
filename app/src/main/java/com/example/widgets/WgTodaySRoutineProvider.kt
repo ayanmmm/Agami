@@ -34,5 +34,6 @@ class WgTodaySRoutineProvider : AgamiWidgetBase() {
         val id = intent.getStringExtra("routine_id") ?: return
         WidgetData.toggleRoutine(context, id)
         refreshSelf(context)
+        refreshAll(context)
     }
 }

@@ -23,6 +23,7 @@ class WgFocusTimerProvider : AgamiWidgetBase() {
         if (intent.action == ACTION_FOCUS_TOGGLE) {
             WidgetData.toggleTimer(context)
             refreshSelf(context)
+            refreshAll(context)
         }
     }
 }

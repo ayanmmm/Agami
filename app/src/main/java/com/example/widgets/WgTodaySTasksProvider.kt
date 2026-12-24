@@ -36,6 +36,7 @@ class WgTodaySTasksProvider : AgamiWidgetBase() {
             val id = intent.getStringExtra("task_id") ?: return
             WidgetData.toggleTask(context, id)
             refreshSelf(context)
+            refreshAll(context)
         }
     }
 }

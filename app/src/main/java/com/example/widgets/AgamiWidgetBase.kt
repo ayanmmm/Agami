@@ -48,6 +48,15 @@ abstract class AgamiWidgetBase : AppWidgetProvider() {
         if (ids.isNotEmpty()) onUpdate(context, mgr, ids)
     }
 
+    /**
+     * Re-renders every registered Agami widget, not just this one. Use after a widget-driven
+     * mutation (task toggle, quick expense, timer pause) so sibling widgets showing the same
+     * data refresh immediately instead of waiting for the periodic update.
+     */
+    protected fun refreshAll(context: Context) {
+        WidgetRefresher.refreshAll(context)
+    }
+
     /** A PendingIntent that opens [com.example.MainActivity] with an optional [action] deep-link. */
     protected fun pendingOpenApp(context: Context, requestCode: Int, action: String = ""): PendingIntent =
         android.app.PendingIntent.getActivity(

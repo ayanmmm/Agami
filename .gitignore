@@ -31,3 +31,4 @@ build/
 /app/src/main/app/
 /res/
 res/res/
+standalone-build.log

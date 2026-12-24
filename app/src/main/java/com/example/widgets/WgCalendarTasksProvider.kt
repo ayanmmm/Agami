@@ -51,6 +51,7 @@ class WgCalendarTasksProvider : AgamiWidgetBase() {
                 val id = intent.getStringExtra("task_id") ?: return
                 WidgetData.toggleTask(context, id)
                 refreshSelf(context)
+                refreshAll(context)
             }
             ACTION_CAL_MONTH -> {
                 val delta = intent.getStringExtra("delta")?.toIntOrNull() ?: 0
