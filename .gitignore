@@ -20,3 +20,14 @@ debug.keystore
 *-debug.log
 .keystore-creds
 my-upload-key.jks
+
+# Build artifacts & release APKs (keep out of git; attach to GitHub Releases instead)
+*.apk
+classes.jar
+/app/build/
+build/
+
+# Accidental duplicate / nested-copy folders
+/app/src/main/app/
+/res/
+res/res/
