@@ -1,6 +1,7 @@
 package com.example.data
 
 import android.content.Context
+import com.example.widgets.WidgetRefresher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -10,8 +11,12 @@ import java.util.UUID
 
 class LocalAgamiRepository(context: Context) : AgamiDataSource {
 
-    private val prefs = context.applicationContext
+    private val appCtx = context.applicationContext
+    private val prefs = appCtx
         .getSharedPreferences("agami_local_workspace_v1", Context.MODE_PRIVATE)
+
+    /** Broadcasts a refresh so home-screen widgets pick up the new data immediately. */
+    private fun notifyWidgets() = WidgetRefresher.refreshAll(appCtx)
 
     private val _profile = MutableStateFlow<UserProfile?>(null)
     private val _tasks = MutableStateFlow<List<TaskItem>>(emptyList())
@@ -411,13 +416,34 @@ class LocalAgamiRepository(context: Context) : AgamiDataSource {
             .apply()
     }
 
-    private fun saveProfile() = prefs.edit().putString(KEY_PROFILE, encodeProfile(_profile.value ?: UserProfile()).toString()).apply()
-    private fun saveTasks() = prefs.edit().putString(KEY_TASKS, encodeTasks(_tasks.value).toString()).apply()
-    private fun saveNotes() = prefs.edit().putString(KEY_NOTES, encodeNotes(_notes.value).toString()).apply()
-    private fun saveRoutines() = prefs.edit().putString(KEY_ROUTINES, encodeRoutines(_routines.value).toString()).apply()
-    private fun saveOccasions() = prefs.edit().putString(KEY_OCCASIONS, encodeOccasions(_occasions.value).toString()).apply()
-    private fun saveBudgets() = prefs.edit().putString(KEY_BUDGETS, encodeBudgets(_budgets.value).toString()).apply()
-    private fun saveGroceries() = prefs.edit().putString(KEY_GROCERIES, encodeGroceries(_groceries.value).toString()).apply()
+    private fun saveProfile() {
+        prefs.edit().putString(KEY_PROFILE, encodeProfile(_profile.value ?: UserProfile()).toString()).apply()
+        notifyWidgets()
+    }
+    private fun saveTasks() {
+        prefs.edit().putString(KEY_TASKS, encodeTasks(_tasks.value).toString()).apply()
+        notifyWidgets()
+    }
+    private fun saveNotes() {
+        prefs.edit().putString(KEY_NOTES, encodeNotes(_notes.value).toString()).apply()
+        notifyWidgets()
+    }
+    private fun saveRoutines() {
+        prefs.edit().putString(KEY_ROUTINES, encodeRoutines(_routines.value).toString()).apply()
+        notifyWidgets()
+    }
+    private fun saveOccasions() {
+        prefs.edit().putString(KEY_OCCASIONS, encodeOccasions(_occasions.value).toString()).apply()
+        notifyWidgets()
+    }
+    private fun saveBudgets() {
+        prefs.edit().putString(KEY_BUDGETS, encodeBudgets(_budgets.value).toString()).apply()
+        notifyWidgets()
+    }
+    private fun saveGroceries() {
+        prefs.edit().putString(KEY_GROCERIES, encodeGroceries(_groceries.value).toString()).apply()
+        notifyWidgets()
+    }
 
     private fun encodeProfile(p: UserProfile) = JSONObject().apply {
         put("id", p.id)

@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -90,14 +91,25 @@ import com.example.ui.theme.AgamiTheme
 import com.example.auth.firebaseAuthSafe
 
 class MainActivity : ComponentActivity() {
+    /**
+     * Widget deep-link target ("wg_action") with a per-launch sequence number, so re-tapping
+     * the same tile on a running app still re-navigates. Refreshed in [onNewIntent].
+     */
+    private val wgDeepLink = mutableStateOf<Pair<String?, Int>>(null to 0)
+    private var wgSeq = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        wgSeq++
+        wgDeepLink.value = (intent?.getStringExtra("wg_action") to wgSeq)
         setContent {
             val appContext = applicationContext
             val authUser by authStateFlow().collectAsStateWithLifecycle(initialValue = firebaseAuthSafe()?.currentUser)
             var loginSkipped by remember { mutableStateOf(AuthPreferences.isLoginSkipped(appContext)) }
             val user = authUser
+            // Deep-link target when the app is opened from a home-screen widget ("wg_action" extra).
+            val (pendingWgAction, wgDeepLinkSeq) = wgDeepLink.value
 
             if (user != null) {
                 key(user.uid) {
@@ -116,6 +128,8 @@ class MainActivity : ComponentActivity() {
                     AgamiWorkspaceShell(
                         viewModel = agamiViewModel,
                         isSignedIn = true,
+                        pendingWgAction = pendingWgAction,
+                        wgDeepLinkSeq = wgDeepLinkSeq,
                         onSignedOut = {
                             AuthPreferences.setLoginSkipped(appContext, false)
                             loginSkipped = false
@@ -139,6 +153,8 @@ class MainActivity : ComponentActivity() {
                     AgamiWorkspaceShell(
                         viewModel = agamiViewModel,
                         isSignedIn = false,
+                        pendingWgAction = pendingWgAction,
+                        wgDeepLinkSeq = wgDeepLinkSeq,
                         onSignedOut = {
                             AuthPreferences.setLoginSkipped(appContext, false)
                             loginSkipped = false
@@ -158,12 +174,20 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        wgSeq++
+        wgDeepLink.value = (intent.getStringExtra("wg_action") to wgSeq)
+    }
 }
 
 @Composable
 private fun AgamiWorkspaceShell(
     viewModel: AgamiViewModel,
     isSignedIn: Boolean,
+    pendingWgAction: String? = null,
+    wgDeepLinkSeq: Int = 0,
     onSignedOut: () -> Unit
 ) {
     val workspaceState by viewModel.workspaceState.collectAsStateWithLifecycle()
@@ -255,6 +279,8 @@ private fun AgamiWorkspaceShell(
                         data = state.data,
                         viewModel = viewModel,
                         isSignedIn = isSignedIn,
+                        pendingWgAction = pendingWgAction,
+                        wgDeepLinkSeq = wgDeepLinkSeq,
                         onSignedOut = onSignedOut,
                         focusTimer = focusTimer,
                         selectedBudgetIdx = selectedBudgetIdx,
@@ -274,6 +300,8 @@ private fun AgamiNavHost(
     data: AgamiWorkspaceData,
     viewModel: AgamiViewModel,
     isSignedIn: Boolean,
+    pendingWgAction: String? = null,
+    wgDeepLinkSeq: Int = 0,
     onSignedOut: () -> Unit,
     focusTimer: com.example.ui.FocusTimerState,
     selectedBudgetIdx: Int,
@@ -336,6 +364,30 @@ private fun AgamiNavHost(
             launchSingleTop = true
             restoreState = true
         }
+    }
+
+    // Route a home-screen widget tap ("wg_action") to its screen. The seq number means
+    // the same tile re-tapped on the running app still re-navigates.
+    LaunchedEffect(pendingWgAction, wgDeepLinkSeq) {
+        val action = pendingWgAction?.trim()?.lowercase().orEmpty()
+        if (action.isEmpty()) return@LaunchedEffect
+        val target = when (action) {
+            "today" -> AgamiRoutes.HOME
+            "tasks", "eisenhower" -> AgamiRoutes.PLANNER
+            "focus", "add_focus" -> AgamiRoutes.FOCUS
+            "budget" -> AgamiRoutes.BUDGET
+            "add_expense" -> AgamiRoutes.EDIT_BUDGET
+            "groceries" -> AgamiRoutes.GROCERIES
+            "notes" -> AgamiRoutes.NOTES
+            "add_note" -> AgamiRoutes.ADD_NOTE
+            "add_task" -> AgamiRoutes.NEW_TASK
+            "occasions" -> AgamiRoutes.OCCASIONS
+            "calendar" -> AgamiRoutes.CALENDAR
+            "routines", "habits" -> AgamiRoutes.ROUTINES
+            else -> AgamiRoutes.HOME
+        }
+        if (target in fabVisibleRoutes || target in dockVisibleRoutes) navigateTopLevel(target)
+        else navController.navigate(target)
     }
 
     Scaffold(
