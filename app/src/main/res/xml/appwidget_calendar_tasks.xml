@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_calendar_tasks"
-    android:previewLayout="@layout/wg_calendar_tasks"
+    android:previewImage="@drawable/wg_prev_img_calendar_tasks"
+    android:previewLayout="@layout/wg_prev_calendar_tasks"
     android:description="@string/wg_name_calendar_tasks"
     android:label="@string/wg_name_calendar_tasks">
 </appwidget-provider>

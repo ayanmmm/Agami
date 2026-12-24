@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink" android:textSize="15sp" android:textStyle="bold" android:text="Habit Streak" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/wg_green" android:textSize="16sp" android:textStyle="bold" android:text="12d" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textColor="@color/wg_ink_muted"
+            android:textSize="11sp" android:text="Last 5 weeks" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:layout_marginTop="6dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:contentDescription="@null" android:src="@drawable/wg_prev_heatmap" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

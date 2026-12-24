@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_quick_add"
-    android:previewLayout="@layout/wg_quick_add"
+    android:previewImage="@drawable/wg_prev_img_quick_add"
+    android:previewLayout="@layout/wg_prev_quick_add"
     android:description="@string/wg_name_quick_add"
     android:label="@string/wg_name_quick_add">
 </appwidget-provider>

@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_habit_heat_map"
-    android:previewLayout="@layout/wg_habit_heat_map"
+    android:previewImage="@drawable/wg_prev_img_heat_map"
+    android:previewLayout="@layout/wg_prev_habit_heat_map"
     android:description="@string/wg_name_habit_heat_map"
     android:label="@string/wg_name_habit_heat_map">
 </appwidget-provider>

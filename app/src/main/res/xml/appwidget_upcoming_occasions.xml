@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_upcoming_occasions"
-    android:previewLayout="@layout/wg_upcoming_occasions"
+    android:previewImage="@drawable/wg_prev_img_upcoming"
+    android:previewLayout="@layout/wg_prev_upcoming_occasions"
     android:description="@string/wg_name_upcoming_occasions"
     android:label="@string/wg_name_upcoming_occasions">
 </appwidget-provider>

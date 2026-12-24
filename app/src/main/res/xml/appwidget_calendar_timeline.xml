@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_calendar_timeline"
-    android:previewLayout="@layout/wg_calendar_timeline"
+    android:previewImage="@drawable/wg_prev_img_timeline"
+    android:previewLayout="@layout/wg_prev_calendar_timeline"
     android:description="@string/wg_name_calendar_timeline"
     android:label="@string/wg_name_calendar_timeline">
 </appwidget-provider>

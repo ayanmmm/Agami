@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/wg_ink_muted" android:textSize="13sp" android:textStyle="bold"
+            android:text="Budget" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink" android:textSize="24sp" android:textStyle="bold"
+                android:text="₹2,340 left" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/wg_chip_mint"
+                android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp"
+                android:textColor="@color/wg_green" android:textSize="13sp" android:textStyle="bold"
+                android:text="62% used" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="horizontal" android:layout_marginTop="6dp">
+            <ImageView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+                android:contentDescription="@null" android:src="@drawable/wg_prev_bars" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center_vertical" android:layout_marginStart="12dp">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <View android:layout_width="9dp" android:layout_height="9dp" android:background="@drawable/wg_prev_dot_blue" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
+                        android:textColor="@color/wg_ink" android:textSize="11sp" android:text="Food" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="3dp">
+                    <View android:layout_width="9dp" android:layout_height="9dp" android:background="@drawable/wg_prev_dot_green" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
+                        android:textColor="@color/wg_ink" android:textSize="11sp" android:text="Rent" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="3dp">
+                    <View android:layout_width="9dp" android:layout_height="9dp" android:background="@drawable/wg_prev_dot_amber" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
+                        android:textColor="@color/wg_ink" android:textSize="11sp" android:text="Travel" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

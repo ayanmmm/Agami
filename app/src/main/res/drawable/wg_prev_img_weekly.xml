@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp" android:height="110dp"
+    android:viewportWidth="250" android:viewportHeight="110">
+    <path android:fillColor="#F5F8FC" android:pathData="M24,0h202a24,24 0 0 1 24,24v62a24,24 0 0 1 -24,24h-202a24,24 0 0 1 -24,-24v-62a24,24 0 0 1 24,-24z"/>
+    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.5" android:fillColor="#00000000" android:pathData="M24,0.75h202a23.25,23.25 0 0 1 23.25,23.25v62a23.25,23.25 0 0 1 -23.25,23.25h-202a23.25,23.25 0 0 1 -23.25,-23.25v-62a23.25,23.25 0 0 1 23.25,-23.25z"/>
+    <path android:fillColor="#CC41474F" android:pathData="M14,16h44a4,4 0 0 1 4,4v0a4,4 0 0 1 -4,4h-44a4,4 0 0 1 -4,-4v0a4,4 0 0 1 4,-4z"/>
+    <!-- day headers M T W T F S S with today (W) circled -->
+    <path android:fillColor="#CC41474F" android:pathData="M34,30h8h8h8h8h8h8a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-36a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+    <path android:fillColor="#2F6BE4" android:pathData="M58,36a5,5 0 1 1 10,0a5,5 0 1 1 -10,0z"/>
+    <!-- row 1: morning walk -->
+    <path android:fillColor="#041C36" android:pathData="M14,54h72a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-72a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+    <path android:fillColor="#4ADE80" android:pathData="M112,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#4ADE80" android:pathData="M126,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#4ADE80" android:pathData="M140,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#E0C98F" android:pathData="M154,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#3341474F" android:strokeWidth="1.4"
+        android:pathData="M168,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#3341474F" android:strokeWidth="1.4"
+        android:pathData="M182,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#3341474F" android:strokeWidth="1.4"
+        android:pathData="M196,57a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <!-- row 2: meditation -->
+    <path android:fillColor="#041C36" android:pathData="M14,80h60a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-60a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+    <path android:fillColor="#E0C98F" android:pathData="M112,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#4ADE80" android:pathData="M126,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#4ADE80" android:pathData="M140,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#4ADE80" android:pathData="M154,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#3341474F" android:strokeWidth="1.4"
+        android:pathData="M168,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#3341474F" android:strokeWidth="1.4"
+        android:pathData="M182,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#3341474F" android:strokeWidth="1.4"
+        android:pathData="M196,83a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+</vector>

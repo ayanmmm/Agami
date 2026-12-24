@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_today_s_routine"
-    android:previewLayout="@layout/wg_today_s_routine"
+    android:previewImage="@drawable/wg_prev_img_routine"
+    android:previewLayout="@layout/wg_prev_today_s_routine"
     android:description="@string/wg_name_today_routine"
     android:label="@string/wg_name_today_routine">
 </appwidget-provider>

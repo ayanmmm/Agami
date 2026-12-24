@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_today_rings"
-    android:previewLayout="@layout/wg_today_rings"
+    android:previewImage="@drawable/wg_prev_img_daily_rings"
+    android:previewLayout="@layout/wg_prev_today_rings"
     android:description="@string/wg_name_daily_rings"
     android:label="@string/wg_name_daily_rings">
 </appwidget-provider>

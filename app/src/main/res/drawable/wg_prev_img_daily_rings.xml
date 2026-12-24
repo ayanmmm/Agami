@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="110dp" android:height="110dp"
+    android:viewportWidth="110" android:viewportHeight="110">
+    <path android:fillColor="#F5F8FC" android:pathData="M22,0h66a22,22 0 0 1 22,22v66a22,22 0 0 1 -22,22h-66a22,22 0 0 1 -22,-22v-66a22,22 0 0 1 22,-22z"/>
+    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.5" android:fillColor="#00000000" android:pathData="M22,0.75h66a21.25,21.25 0 0 1 21.25,21.25v66a21.25,21.25 0 0 1 -21.25,21.25h-66a21.25,21.25 0 0 1 -21.25,-21.25v-66a21.25,21.25 0 0 1 21.25,-21.25z"/>
+    <path android:fillColor="#CC41474F" android:pathData="M12,16h30a4,4 0 0 1 4,4v0a4,4 0 0 1 -4,4h-30a4,4 0 0 1 -4,-4v0a4,4 0 0 1 4,-4z"/>
+    <path android:fillColor="#041C36" android:pathData="M70,16h26a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+    <!-- three concentric rings: tasks (outer, blue), habits (mid, terracotta), focus (inner, green) -->
+    <path android:strokeColor="#1A041C36" android:strokeWidth="9" android:fillColor="#00000000"
+        android:pathData="M55,55m-34,0a34,34 0 1 1 68,0a34,34 0 1 1 -68,0z"/>
+    <path android:strokeColor="#1D5A8A" android:strokeWidth="9" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M55,21a34,34 0 1 1 -27.7,53.7"/>
+    <path android:strokeColor="#1A041C36" android:strokeWidth="9" android:fillColor="#00000000"
+        android:pathData="M55,55m-24,0a24,24 0 1 1 48,0a24,24 0 1 1 -48,0z"/>
+    <path android:strokeColor="#A43B2C" android:strokeWidth="9" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M55,31a24,24 0 1 1 -19.4,38.1"/>
+    <path android:strokeColor="#1A041C36" android:strokeWidth="9" android:fillColor="#00000000"
+        android:pathData="M55,55m-14,0a14,14 0 1 1 28,0a14,14 0 1 1 -28,0z"/>
+    <path android:strokeColor="#22C55E" android:strokeWidth="9" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M55,41a14,14 0 1 1 -11.3,22.1"/>
+    <!-- stat row -->
+    <path android:fillColor="#041C36" android:pathData="M14,94h44a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-44a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+    <path android:fillColor="#CC41474F" android:pathData="M70,94h26a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+</vector>

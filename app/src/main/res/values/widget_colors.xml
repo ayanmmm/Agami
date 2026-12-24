@@ -29,4 +29,12 @@
     <color name="wg_note_mint">#FFE4F5EC</color>
     <color name="wg_note_sand">#FFFDF3DE</color>
     <color name="wg_note_neutral">#FFF1F5F9</color>
+
+    <!-- Liquid-glass widget surfaces (self-contained + theme-independent so the card
+         stays a legible light glass over any wallpaper, matching the main app's look). -->
+    <color name="wg_glass_surface">#F5F8FC</color>
+    <color name="wg_glass_surface_alt">#EAF1F9</color>
+    <color name="wg_glass_sheen">#B4FFFFFF</color>
+    <color name="wg_glass_border">#80FFFFFF</color>
+    <color name="wg_glass_edge">#1F041C36</color>
 </resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink" android:textSize="16sp" android:textStyle="bold" android:text="Occasions" />
+            <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                android:contentDescription="Add occasion" android:src="@drawable/wg_btn_add" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginTop="4dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingTop="5dp" android:paddingBottom="5dp">
+                <TextView android:layout_width="56dp" android:layout_height="24dp"
+                    android:background="@drawable/wg_pill_red" android:gravity="center"
+                    android:textColor="#FFFFFFFF" android:textSize="11sp" android:textStyle="bold" android:text="DEC 20" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:layout_marginEnd="8dp" android:maxLines="1"
+                    android:ellipsize="end" android:textColor="@color/wg_ink"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Wedding" />
+                <TextView android:layout_width="wrap_content" android:layout_height="20dp"
+                    android:background="@drawable/wg_chip_green" android:gravity="center"
+                    android:paddingStart="9dp" android:paddingEnd="9dp" android:textColor="@color/wg_ink"
+                    android:textSize="11sp" android:textStyle="bold" android:text="Ready ✓" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingTop="5dp" android:paddingBottom="5dp">
+                <TextView android:layout_width="56dp" android:layout_height="24dp"
+                    android:background="@drawable/wg_pill_blue" android:gravity="center"
+                    android:textColor="#FFFFFFFF" android:textSize="11sp" android:textStyle="bold" android:text="DEC 28" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:layout_marginEnd="8dp" android:maxLines="1"
+                    android:ellipsize="end" android:textColor="@color/wg_ink"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Trip to Goa" />
+                <TextView android:layout_width="wrap_content" android:layout_height="20dp"
+                    android:background="@drawable/wg_chip_amber" android:gravity="center"
+                    android:paddingStart="9dp" android:paddingEnd="9dp" android:textColor="@color/wg_ink"
+                    android:textSize="11sp" android:textStyle="bold" android:text="12d left" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

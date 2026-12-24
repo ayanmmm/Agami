@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp" android:height="110dp"
+    android:viewportWidth="250" android:viewportHeight="110">
+    <path android:fillColor="#F5F8FC" android:pathData="M24,0h202a24,24 0 0 1 24,24v62a24,24 0 0 1 -24,24h-202a24,24 0 0 1 -24,-24v-62a24,24 0 0 1 24,-24z"/>
+    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.5" android:fillColor="#00000000" android:pathData="M24,0.75h202a23.25,23.25 0 0 1 23.25,23.25v62a23.25,23.25 0 0 1 -23.25,23.25h-202a23.25,23.25 0 0 1 -23.25,-23.25v-62a23.25,23.25 0 0 1 23.25,-23.25z"/>
+    <path android:fillColor="#CC41474F" android:pathData="M14,16h34a4,4 0 0 1 4,4v5a4,4 0 0 1 -4,4h-34a4,4 0 0 1 -4,-4v-5a4,4 0 0 1 4,-4z"/>
+    <path android:fillColor="#041C36" android:pathData="M14,34h64a4,4 0 0 1 4,4v7a4,4 0 0 1 -4,4h-64a4,4 0 0 1 -4,-4v-7a4,4 0 0 1 4,-4z"/>
+    <path android:fillColor="#E8F6EF" android:pathData="M158,32h54a10,10 0 0 1 10,10v0a10,10 0 0 1 -10,10h-54a10,10 0 0 1 -10,-10a10,10 0 0 1 10,-10z"/>
+    <path android:fillColor="#166534" android:pathData="M166,37h30a3,3 0 0 1 3,3v3a3,3 0 0 1 -3,3h-30a3,3 0 0 1 -3,-3v-3a3,3 0 0 1 3,-3z"/>
+    <path android:fillColor="#3B82F6" android:pathData="M22,62h34a5,5 0 0 1 5,5v29a5,5 0 0 1 -5,5h-34a5,5 0 0 1 -5,-5v-29a5,5 0 0 1 5,-5z"/>
+    <path android:fillColor="#93C5FD" android:pathData="M68,76h34a5,5 0 0 1 5,5v15a5,5 0 0 1 -5,5h-34a5,5 0 0 1 -5,-5v-15a5,5 0 0 1 5,-5z"/>
+    <path android:fillColor="#1D4ED8" android:pathData="M114,54h34a5,5 0 0 1 5,5v37a5,5 0 0 1 -5,5h-34a5,5 0 0 1 -5,-5v-37a5,5 0 0 1 5,-5z"/>
+    <path android:fillColor="#FF4ADE80" android:pathData="M164,70a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#3341474F" android:pathData="M176,70h30a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-30a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+    <path android:fillColor="#FF4ADE80" android:pathData="M164,84a4,4 0 1 1 8,0a4,4 0 1 1 -8,0z"/>
+    <path android:fillColor="#3341474F" android:pathData="M176,84h30a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-30a3,3 0 0 1 -3,-3v0a3,3 0 0 1 3,-3z"/>
+</vector>

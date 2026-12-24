@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:ellipsize="end" android:maxLines="1" android:textColor="@color/wg_ink"
+                android:textSize="17sp" android:textStyle="bold" android:text="Grocery list" />
+            <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                android:contentDescription="Add note" android:src="@drawable/wg_btn_add" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:background="@drawable/wg_chip"
+            android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="2dp" android:paddingBottom="2dp"
+            android:textColor="@color/wg_blue2" android:textSize="11sp" android:textStyle="bold"
+            android:text="Shopping" />
+        <TextView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:layout_marginTop="8dp" android:textColor="@color/wg_ink" android:textSize="13sp"
+            android:text="Milk, eggs, oats · buy 2 loaves of bread this weekend" />
+    </LinearLayout>
+</FrameLayout>

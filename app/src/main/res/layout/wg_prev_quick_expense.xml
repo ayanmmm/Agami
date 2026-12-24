@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/wg_ink" android:textSize="15sp" android:textStyle="bold" android:text="Quick Expense" />
+        <TextView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:gravity="bottom" android:textColor="@color/wg_ink" android:textSize="26sp"
+            android:textStyle="bold" android:text="₹1,150" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:background="@drawable/wg_expense_btn" android:gravity="center"
+                android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_marginEnd="3dp"
+                android:textColor="@color/wg_ink" android:textSize="13sp" android:textStyle="bold" android:text="+₹500" />
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:background="@drawable/wg_expense_btn" android:gravity="center"
+                android:paddingTop="8dp" android:paddingBottom="8dp"
+                android:textColor="@color/wg_ink" android:textSize="13sp" android:textStyle="bold" android:text="+₹1,000" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

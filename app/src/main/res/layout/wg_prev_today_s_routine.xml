@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink" android:textSize="15sp" android:textStyle="bold" android:text="Today's Routine" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink_muted" android:textSize="12sp" android:textStyle="bold" android:text="2/3" />
+        </LinearLayout>
+        <ProgressBar style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="6dp"
+            android:layout_marginTop="4dp" android:max="100" android:progress="67" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginTop="6dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/wg_chip" android:orientation="horizontal" android:gravity="center_vertical"
+                android:padding="6dp" android:layout_marginTop="4dp">
+                <View android:layout_width="8dp" android:layout_height="30dp" android:background="@color/wg_pastel_sky" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:textColor="@color/wg_ink"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Read 20 pages" />
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@null"
+                    android:src="@drawable/wg_check_on" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/wg_chip" android:orientation="horizontal" android:gravity="center_vertical"
+                android:padding="6dp" android:layout_marginTop="4dp">
+                <View android:layout_width="8dp" android:layout_height="30dp" android:background="@color/wg_pastel_mint" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:textColor="@color/wg_ink"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Stretch 10m" />
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@null"
+                    android:src="@drawable/wg_check_off" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

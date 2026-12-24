@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_focus_hours"
-    android:previewLayout="@layout/wg_focus_hours"
+    android:previewImage="@drawable/wg_prev_img_focus_hours"
+    android:previewLayout="@layout/wg_prev_focus_hours"
     android:description="@string/wg_name_focus_hours"
     android:label="@string/wg_name_focus_hours">
 </appwidget-provider>

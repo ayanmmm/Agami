@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_pinned_notes"
-    android:previewLayout="@layout/wg_pinned_notes"
+    android:previewImage="@drawable/wg_prev_img_notes"
+    android:previewLayout="@layout/wg_prev_pinned_notes"
     android:description="@string/wg_name_pinned_notes"
     android:label="@string/wg_name_pinned_notes">
 </appwidget-provider>

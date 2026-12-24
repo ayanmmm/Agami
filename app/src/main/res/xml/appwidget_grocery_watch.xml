@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_grocery_watch"
-    android:previewLayout="@layout/wg_grocery_watch"
+    android:previewImage="@drawable/wg_prev_img_grocery"
+    android:previewLayout="@layout/wg_prev_grocery_watch"
     android:description="@string/wg_name_grocery_watch"
     android:label="@string/wg_name_grocery_watch">
 </appwidget-provider>

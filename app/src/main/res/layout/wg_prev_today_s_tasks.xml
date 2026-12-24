@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wg_card_glass" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink" android:textSize="15sp" android:textStyle="bold" android:text="Today's Tasks" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/wg_ink" android:textSize="14sp" android:textStyle="bold" android:text="5/8" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp">
+            <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:contentDescription="@null" android:src="@drawable/wg_prev_ring" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:textColor="@color/wg_ink_muted"
+                android:textSize="12sp" android:text="63% done" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginTop="6dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="@null"
+                    android:src="@drawable/wg_check_on" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:textColor="@color/wg_ink_muted"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Morning workout" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="@null"
+                    android:src="@drawable/wg_check_off" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:textColor="@color/wg_ink"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Review sprint board" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/wg_chip" android:paddingStart="8dp" android:paddingEnd="8dp"
+                    android:paddingTop="2dp" android:paddingBottom="2dp" android:textColor="@color/wg_ink"
+                    android:textSize="11sp" android:text="17:00" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="@null"
+                    android:src="@drawable/wg_check_off" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:textColor="@color/wg_ink"
+                    android:textSize="13sp" android:textStyle="bold" android:text="Call client" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

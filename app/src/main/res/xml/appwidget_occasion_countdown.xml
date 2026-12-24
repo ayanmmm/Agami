@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_occasion_countdown"
-    android:previewLayout="@layout/wg_occasion_countdown"
+    android:previewImage="@drawable/wg_prev_img_occasion"
+    android:previewLayout="@layout/wg_prev_occasion_countdown"
     android:description="@string/wg_name_occasion_countdown"
     android:label="@string/wg_name_occasion_countdown">
 </appwidget-provider>

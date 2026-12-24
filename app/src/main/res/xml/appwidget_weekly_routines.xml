@@ -6,7 +6,8 @@
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/wg_weekly_routines"
-    android:previewLayout="@layout/wg_weekly_routines"
+    android:previewImage="@drawable/wg_prev_img_weekly"
+    android:previewLayout="@layout/wg_prev_weekly_routines"
     android:description="@string/wg_name_weekly_routines"
     android:label="@string/wg_name_weekly_routines">
 </appwidget-provider>
